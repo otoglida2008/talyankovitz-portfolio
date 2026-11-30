@@ -348,6 +348,7 @@ img{display:block;max-width:100%}
 .contact .lead{color:#cdc6e0;max-width:44ch}
 .direct{display:flex;flex-direction:column;gap:8px;margin-top:26px;font:500 18px var(--grot)}
 .direct a:hover{color:var(--pink2)}
+.mailw{position:relative;display:inline-block}.mailm{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:190px;padding:6px;border-radius:14px;background:#15132a;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px rgba(0,0,0,.5)}.mailm[hidden]{display:none}.mailm a,.mailm button{all:unset;cursor:pointer;padding:9px 12px;border-radius:9px;font:500 15px var(--grot);color:#fff}.mailm a:hover,.mailm button:hover,.mailm a:focus-visible,.mailm button:focus-visible{background:rgba(255,63,200,.18);color:#fff}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form label{display:flex;flex-direction:column;gap:6px;font:500 12px var(--grot);color:var(--mut)}
 form .full{grid-column:1/-1}
@@ -2597,7 +2598,7 @@ html.brush input,html.brush textarea{cursor:text!important}
 
 <header class="topnav" id="topnav">
   <a class="logo" href="#top" aria-label="Tal Yankovitz, home"><span class="tyl" aria-hidden="true"></span></a>
-  <div class="tnr"><a href="#feed" class="tnl feedl" data-s="feed"><i aria-hidden="true"></i>My feed</a><a href="TalYankovitz_CV.pdf" class="tnl cvl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span class="t2">Download </span>CV</a>
+  <div class="tnr"><a href="#feed" class="tnl feedl" data-s="feed"><i aria-hidden="true"></i>My feed</a><a href="TalYankovitz_CV.pdf" class="tnl cvl" download="Tal_Yankovitz_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span class="t2">Download </span>CV</a>
   <button class="burg" id="burg" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button></div>
 </header>
 <div id="mnav" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
@@ -4404,8 +4405,8 @@ if(!RM){[["#heroImg",3200,5200],[".wbg img",7000,9000],["#aboutImg",6500,8000]].
 /* ---------- socials + contact ---------- */
 {const S=[["LinkedIn",CONFIG.linkedin],["Instagram",CONFIG.instagram]].filter(x=>x[1]);
  const L=S.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("");
- const d=[];if(CONFIG.email)d.push(`<a href="mailto:${esc(CONFIG.email)}" id="mailLink" title="${esc(CONFIG.email)}">Send me an Email ↗</a>`);if(CONFIG.linkedin)d.push(`<a href="${CONFIG.linkedin}" target="_blank" rel="noopener">Watch my LinkedIn ↗</a>`);$("#direct").innerHTML=d.join("")}
-{const ml=$("#mailLink");if(ml)ml.addEventListener("click",()=>{try{navigator.clipboard.writeText(CONFIG.email).then(()=>{const t=ml.textContent;ml.textContent="Email copied ✓";setTimeout(()=>ml.textContent=t,1800)},()=>{})}catch(_){}})}
+ const d=[];if(CONFIG.email)d.push(`<span class="mailw"><a href="mailto:${esc(CONFIG.email)}" id="mailLink" aria-haspopup="true" aria-expanded="false">Send me an Email ↗</a><span class="mailm" id="mailMenu" hidden><a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.email)}" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(CONFIG.email)}" target="_blank" rel="noopener">Outlook</a><a href="mailto:${esc(CONFIG.email)}">Mail app</a><button type="button" id="mailCopy">Copy address</button></span></span>`);if(CONFIG.linkedin)d.push(`<a href="${CONFIG.linkedin}" target="_blank" rel="noopener">Watch my LinkedIn ↗</a>`);$("#direct").innerHTML=d.join("")}
+{const ml=$("#mailLink"),mm=$("#mailMenu");if(ml&&mm){const tog=o=>{mm.hidden=!o;ml.setAttribute("aria-expanded",o)};ml.addEventListener("click",e=>{e.preventDefault();tog(mm.hidden)});mm.addEventListener("click",e=>{if(e.target.closest("a"))tog(false)});document.addEventListener("click",e=>{if(!e.target.closest(".mailw"))tog(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape")tog(false)});$("#mailCopy").onclick=()=>{const b=$("#mailCopy");const done=()=>{b.textContent="Copied ✓";setTimeout(()=>{b.textContent="Copy address";tog(false)},1200)};try{navigator.clipboard.writeText(CONFIG.email).then(done,()=>{b.textContent=CONFIG.email})}catch(_){b.textContent=CONFIG.email}}}}
 $("#form").addEventListener("submit",async e=>{e.preventDefault();const out=$("#sent"),btn=$("#form button[type=submit]");
  const name=$("#fName").value.trim(),mail=$("#fEmail").value.trim(),msg=$("#fMsg").value.trim();
  if(!name||!/^\S+@\S+\.\S+$/.test(mail)||!msg){out.hidden=false;out.innerHTML="<b>Almost there</b>Please fill in your name, a valid email and a message.";return}
