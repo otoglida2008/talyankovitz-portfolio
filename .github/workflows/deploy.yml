@@ -1,0 +1,49 @@
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site files
+        uses: actions/checkout@v4
+
+      - name: Set up the SSH key
+        env:
+          SG_KEY: ${{ secrets.SG_KEY }}
+          SG_PASSPHRASE: ${{ secrets.SG_PASSPHRASE }}
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_PORT: ${{ secrets.SG_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SG_KEY" > ~/.ssh/sg_key
+          chmod 600 ~/.ssh/sg_key
+          if [ -n "$SG_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SG_PASSPHRASE" -N "" -f ~/.ssh/sg_key > /dev/null
+          fi
+          ssh-keyscan -p "${SG_PORT:-18765}" "$SG_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload to public_html
+        env:
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_PORT: ${{ secrets.SG_PORT }}
+          SG_PATH: ${{ secrets.SG_PATH }}
+        run: |
+          TARGET="${SG_PATH:-www/talyankovitz.com/public_html}"
+          rsync -rltvz --checksum \
+            --exclude '.git' --exclude '.github' --exclude '.gitignore' --exclude 'README.md' \
+            -e "ssh -p ${SG_PORT:-18765} -i ~/.ssh/sg_key" \
+            ./ "$SG_USER@$SG_HOST:$TARGET/"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/sg_key
