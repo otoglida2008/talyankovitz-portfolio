@@ -1,0 +1,12 @@
+# Secrets and local files - never commit
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.ssh/
+.DS_Store
+Thumbs.db
+*.zip
+node_modules/
