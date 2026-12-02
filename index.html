@@ -2203,7 +2203,7 @@ html.brush input,html.brush textarea{cursor:text!important}
 .avs-hero small{align-self:flex-start;font:700 10.5px var(--dm);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--pk);padding:5px 10px;border-radius:99px}
 .avs-hero h4{font:400 clamp(30px,6cqi,64px)/.92 var(--an);text-transform:uppercase;margin:10px 0 18px}.avs-hero em{font-style:normal;color:var(--pk)}
 .avs .cta{all:unset;cursor:pointer;align-self:flex-start;padding:11px 22px;border-radius:99px;background:var(--pk);color:#fff;font:700 13px var(--dm);box-shadow:0 0 22px rgba(255,13,110,.45)}
-.avs .cta:focus-visible,.avs-shop button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.avs .cta:focus-visible,.avs-shop.live{background:#000}.avs-shop.live iframe{display:block;border:0;transform-origin:0 0;background:#000}.avs-shop button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .avs-trust{list-style:none;margin:0;padding:16px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-bottom:1px solid var(--ln);font-size:12.5px;color:var(--mu)}
 .avs-trust b{display:block;color:#fff;font-size:13px}
 .avs-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 22px 6px}
@@ -4026,7 +4026,10 @@ function avsInit(root){const $r=q=>root.querySelector(q);if(!$r("#avsShop"))retu
   else if(d.d!==undefined){const c=cart[+d.d];c.q--;if(!c.q)cart.splice(+d.d,1);draw()}else if(d.i!==undefined){cart[+d.i].q++;draw()}
   else if(t.id==="avsChk")toast(cart.length?"Checkout handled by Shopify (demo)":"Add something to your bag first")});
  root.querySelectorAll(".avs-seg button").forEach(b=>b.onclick=()=>{root.querySelectorAll(".avs-seg button").forEach(x=>x.setAttribute("aria-selected",x===b));$r("#avsDev").dataset.v=b.dataset.v;sc.scrollTop=0});
- grid();draw()}
+ grid();draw();
+ if(!/claude/i.test(location.hostname)){const shop=$r("#avsShop"),dev=$r("#avsDev");shop.classList.add("live");shop.innerHTML='<iframe src="https://alinavox.com/" title="alinavox.com, the live store" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  const f=shop.querySelector("iframe"),fit=()=>{const w=shop.clientWidth,h=shop.clientHeight;if(!w)return;const bw=dev.dataset.v==="m"?w:Math.max(w,1280),k=w/bw;f.style.width=bw+"px";f.style.height=h/k+"px";f.style.transform=`scale(${k})`};
+  fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(shop);dev.addEventListener("transitionend",fit)}}
 const NCP=[["p-home","Home","דף הבית","The front door: a stage photo, her promise in one line, the three audiences, client logos, the blog and the career guide download."],
  ["p-lecture","Lecture","הרצאה","A lecture page with a gallery, a registration form and a sticky sidebar that keeps her profile, all lectures and the newsletter in reach."],
  ["p-story","My story","הסיפור שלי","Her own story in video and text, from 25 years at Intel to a voice on the future of work."],
