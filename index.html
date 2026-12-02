@@ -1404,6 +1404,7 @@ footer small{display:block;margin-top:50px;color:var(--mut);font-size:12px}
 .tnl:hover{background:rgba(255,63,200,.16);box-shadow:inset 0 0 0 1px var(--pink)}
 .tnl.on{box-shadow:inset 0 0 0 1px var(--pink)}
 .tnl.feedl i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.6s infinite}
+.tnl.fclose{display:none;background:#fff;color:#0a0918;box-shadow:none}.tnl.fclose:hover{background:var(--pink);color:#160616}.topnav.feedmode .fclose{display:inline-flex}.topnav.feedmode .feedl,.topnav.feedmode .burg{display:none!important}
 .tnl.cvl{background:var(--pink);box-shadow:0 0 22px -4px var(--pink)}.tnl.cvl:hover{background:var(--pink2)}
 .tnl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .burg{display:block!important;margin-right:-8px}
@@ -2601,7 +2602,7 @@ html.brush input,html.brush textarea{cursor:text!important}
 <header class="topnav" id="topnav">
   <a class="logo" href="#top" aria-label="Tal Yankovitz, home"><span class="tyl" aria-hidden="true"></span></a>
   <div class="tnr"><a href="#feed" class="tnl feedl" data-s="feed"><i aria-hidden="true"></i>My feed</a><a href="TalYankovitz_CV.pdf" class="tnl cvl" download="Tal_Yankovitz_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span class="t2">Download </span>CV</a>
-  <button class="burg" id="burg" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button></div>
+  <button class="tnl fclose" id="fclose" type="button" aria-label="Close feed">Close <span aria-hidden="true">✕</span></button><button class="burg" id="burg" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button></div>
 </header>
 <div id="mnav" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
   <nav aria-label="Mobile"><a href="#work" data-s="work"><small>01</small>Works</a><a href="#about" data-s="about"><small>02</small>About</a><a href="#contact" data-s="contact"><small>03</small>Contact</a></nav>
@@ -4501,9 +4502,10 @@ function fitSlide(im){const sl=im.closest(".slide");if(!sl||!im.naturalWidth)ret
  else{sl.classList.add("m-panx");sl.style.setProperty("--pd",Math.min(16,5+k*1.6)+"s")}}
 addEventListener("resize",()=>{if(fBuilt)$$("#fscroll .slide:not(.fill) .fg").forEach(fitSlide)});
 function fGo(d){const it=$$("#fscroll .fitem")[Math.max(0,Math.min(FEED.length-1,fIdx+d))];if(it)$("#fscroll").scrollTo({top:it.offsetTop,behavior:RM?"auto":"smooth"})}
-function openFeed(fromHash){if(!fBuilt)buildFeed();$("#cursor").classList.remove("on");$("#peek").classList.remove("on");if(!$("#modal").hidden)closeP();$("#feed").hidden=false;document.body.style.overflow="hidden";lenis&&lenis.stop();setNav("feed");$("#topnav").classList.add("solid");
+function openFeed(fromHash){if(!fBuilt)buildFeed();$("#cursor").classList.remove("on");$("#peek").classList.remove("on");if(!$("#modal").hidden)closeP();$("#feed").hidden=false;$("#topnav").classList.add("feedmode");document.body.style.overflow="hidden";lenis&&lenis.stop();setNav("feed");$("#topnav").classList.add("solid");
  if(!fromHash)history.replaceState(null,"","#feed");$("#fscroll").focus({preventScroll:true});activate(fIdx)}
-function closeFeed(keepHash){$("#feed").hidden=true;document.body.style.overflow="";lenis&&lenis.start();$$("#fscroll video").forEach(v=>v.pause());if(!keepHash||location.hash==="#feed")history.replaceState(null,"",location.pathname+location.search);onScroll()}
+function closeFeed(keepHash){$("#feed").hidden=true;$("#topnav").classList.remove("feedmode");document.body.style.overflow="";lenis&&lenis.start();$$("#fscroll video").forEach(v=>v.pause());if(!keepHash||location.hash==="#feed")history.replaceState(null,"",location.pathname+location.search);onScroll()}
+$("#fclose").addEventListener("click",()=>closeFeed());addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#feed").hidden&&$("#modal").hidden){closeFeed();e.preventDefault()}});
 $("#fup").onclick=()=>fGo(-1);$("#fdown").onclick=()=>fGo(1);
 addEventListener("keydown",e=>{if($("#feed").hidden)return;if(e.key==="Escape")closeFeed();
  if(["ArrowDown","PageDown","j"].includes(e.key)){e.preventDefault();fGo(1)}if(["ArrowUp","PageUp","k"].includes(e.key)){e.preventDefault();fGo(-1)}});
