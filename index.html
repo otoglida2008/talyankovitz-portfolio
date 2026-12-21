@@ -2650,6 +2650,8 @@ html.brush input,html.brush textarea{cursor:text!important}
 .cl-phone iframe{width:100%;height:100%;border:0;border-radius:41px;background:#fbf9f6;display:block}
 .cl-phone .ld{position:absolute;inset:12px;border-radius:41px;display:grid;place-items:center;background:#fbf9f6;color:#58240e;font:500 28px var(--cs);letter-spacing:.2em;pointer-events:none;transition:opacity .5s}
 .cl-phone.on .ld{opacity:0}
+.cl-scr{position:absolute;inset:12px;border-radius:41px;overflow:hidden;background:#fbf9f6;cursor:pointer}.cl-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.cl-scr img.on{opacity:1}
+.cl-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}.cl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background .3s}.cl-dots button[aria-pressed=true]{width:28px;background:linear-gradient(100deg,#e0b455,#b8672f)}
 .cl-hint{margin-top:16px;font:500 13px var(--cr);color:#cdbba6;text-align:center}
 .cl-gtabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
 .cl-gtabs button{min-height:40px;padding:0 18px;border-radius:99px;border:1px solid rgba(88,36,14,.2);background:#fff;color:var(--ci);font:600 14px var(--cr);cursor:pointer}
@@ -4322,6 +4324,8 @@ CUSTOM["256868527"]={light:true,
 
 /* ======================= COLLETE ======================= */
 const CL_W=[["hw1","Quiet Waves","hokusai"],["1232f40d","The Golden Muse","klimt"],["faf6a62e","Olives Under the Moon","vangogh"],["abbc0872","Peonies by the River","monet"],["hw6","Woodblock Script","hokusai"],["afa6b3fd","Lapis Night","klimt"],["d712492c","Olive Grove at Sunset","vangogh"],["f4d57101","Water Lily Pond","monet"]];
+const CL_LIVE=()=>!/claude/i.test(location.hostname);
+const CL_SCR=[["home","Home"],["cols","Collections"],["hokusai","Hokusai collection"],["detail","Wallpaper"],["stickers","Stickers"],["keys2","Keyboard"]];
 const CL_A={hokusai:"Hokusai",klimt:"Klimt",vangogh:"Van Gogh",monet:"Monet"};
 const CL_AR=[["klimt","Gustav Klimt"],["vangogh","Vincent van Gogh"],["monet","Claude Monet"],["hokusai","Katsushika Hokusai"]];
 const CL_ST=["hokusai15","klimt02","vangogh03","monet02","hokusai01","klimt10","vangogh08","monet07","hokusai13","klimt04","vangogh12","monet13"];
@@ -4354,10 +4358,10 @@ CUSTOM["collete"]={light:true,
 
  <section class="cl-sec cl-demo"><div class="wrap cl-2">
   <div><span class="cl-k">03 · Try the app</span><h3 class="cl-h">The real app, <em>in your hand.</em></h3>
-   <p class="cl-p">This is the working app, running right here. Tap around: browse the collections, open a wallpaper and adjust it, send a sticker, or type on a keyboard.</p>
+   <p class="cl-p">${CL_LIVE()?"This is the working app, running right here. Tap around: browse the collections, open a wallpaper and adjust it, send a sticker, or type on a keyboard.":"A walk through the main screens. Tap the phone to flip through them, or open the full app."}</p>
    <ul class="cl-feat"><li>Four artist collections with static and animated wallpapers</li><li>Brightness, vignette and blur before you set a wallpaper</li><li>Sticker packs you can send straight into a chat</li><li>Keyboards in each artist's style, in 26 languages on Android</li></ul>
-   <a class="cl-open" href="collete-app/index.html?lang=en" target="_blank" rel="noopener">Open full screen ↗</a></div>
-  <div class="cl-stage"><div class="cl-phone" id="clPh"><iframe id="clFr" title="COLLETE app demo" data-src="collete-app/index.html?lang=en" loading="lazy"></iframe><div class="ld">COLLETE</div></div><p class="cl-hint">Scroll inside the phone · tap to explore</p></div>
+   <a class="cl-open" href="${CL_LIVE()?"collete-app/index.html?lang=en":"https://claude.ai/artifact/VAwy8eVDNJv9Zj1kkDqt91"}" target="_blank" rel="noopener">Open full screen ↗</a></div>
+  <div class="cl-stage"><div class="cl-phone" id="clPh">${CL_LIVE()?`<iframe id="clFr" title="COLLETE app demo" data-src="collete-app/index.html?lang=en" loading="lazy"></iframe><div class="ld">COLLETE</div>`:`<div class="cl-scr" id="clScr">${CL_SCR.map((s,k)=>`<img src="img/cl/s/${s[0]}.webp" alt="${s[1]} screen" class="${k?"":"on"}" loading="lazy">`).join("")}</div>`}</div>${CL_LIVE()?`<p class="cl-hint">Scroll inside the phone · tap to explore</p>`:`<div class="cl-dots" id="clDots">${CL_SCR.map((s,k)=>`<button type="button" aria-label="${s[1]}" aria-pressed="${k===0}"></button>`).join("")}</div>`}</div>
  </div></section>
 
  <section class="cl-sec"><div class="wrap">
@@ -4373,11 +4377,15 @@ CUSTOM["collete"]={light:true,
  <section class="cl-end"><img src="img/cl/icon.webp" alt="COLLETE app icon" loading="lazy"><b>COLLETE</b><span>Your art curator</span></section>
  </div>`,
  init:root=>{const $r=q=>root.querySelector(q),m=$("#modal");
-  const fr=$r("#clFr"),ph=$r("#clPh");fr.addEventListener("load",()=>{if(fr.src)ph.classList.add("on")});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!fr.src){fr.src=fr.dataset.src;io.disconnect()}}),{root:m,rootMargin:"600px 0px"});io.observe(ph);
+  const fr=$r("#clFr"),ph=$r("#clPh");let io=null,tm=0;
+  if(fr){fr.addEventListener("load",()=>{if(fr.src)ph.classList.add("on")});
+   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!fr.src){fr.src=fr.dataset.src;io.disconnect()}}),{root:m,rootMargin:"600px 0px"});io.observe(ph)}
+  else{const ims=[...root.querySelectorAll("#clScr img")],ds=[...root.querySelectorAll("#clDots button")];let k=0;
+   const go=n=>{k=(n+ims.length)%ims.length;ims.forEach((x,j)=>x.classList.toggle("on",j===k));ds.forEach((x,j)=>x.setAttribute("aria-pressed",j===k))};
+   const auto=()=>{clearInterval(tm);if(!RM)tm=setInterval(()=>go(k+1),2800)};ds.forEach((d,j)=>d.onclick=()=>{go(j);auto()});ph.onclick=()=>{go(k+1);auto()};auto()}
   const tabs=[...root.querySelectorAll(".cl-gtabs button")],figs=[...root.querySelectorAll("#clW figure")];
   tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x===b));figs.forEach(f=>{f.hidden=b.dataset.a!=="all"&&f.dataset.a!==b.dataset.a;f.classList.add("in")})});
-  return ()=>{io.disconnect();fr.removeAttribute("src")}}};
+  return ()=>{clearInterval(tm);if(io)io.disconnect();if(fr)fr.removeAttribute("src")}}};
 
 function openP(i,fromHash){mi=i;const p=P[i],pg=PAGES[p.id]||{o:"",s:[]};if($("#modal").hidden)lastFocus=document.activeElement;
  const o=vis(),k=o.indexOf(i),nx=P[o[((k<0?0:k)+1)%o.length]];
