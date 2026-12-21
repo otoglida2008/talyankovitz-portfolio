@@ -2620,7 +2620,7 @@ html.brush input,html.brush textarea{cursor:text!important}
 .cl-stats div{padding:16px 14px;border-radius:16px;background:#fff;border:1px solid rgba(88,36,14,.1)}
 .cl-stats b{display:block;font:500 40px/1 var(--cs);color:var(--cbr)}
 .cl-stats span{font:500 13px var(--cr);color:var(--cm)}
-.cl-arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cl-arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:40px}
 .cl-arts figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:#efe6d8;box-shadow:0 18px 40px -24px rgba(60,30,10,.5)}
 .cl-arts figure:nth-child(even){transform:translateY(34px)}
 .cl-arts img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -2646,11 +2646,12 @@ html.brush input,html.brush textarea{cursor:text!important}
 .cl-open{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;background:var(--cg);color:#24160d;font:600 15px var(--cr);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .cl-open:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(224,180,85,.8)}
 .cl-stage{display:grid;place-items:center}
-.cl-phone{position:relative;width:min(390px,86vw);aspect-ratio:390/844;border-radius:52px;padding:12px;background:#120d0a;box-shadow:0 0 0 2px #3b2c22,0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(224,180,85,.35)}
-.cl-phone iframe{width:100%;height:100%;border:0;border-radius:41px;background:#fbf9f6;display:block}
-.cl-phone .ld{position:absolute;inset:12px;border-radius:41px;display:grid;place-items:center;background:#fbf9f6;color:#58240e;font:500 28px var(--cs);letter-spacing:.2em;pointer-events:none;transition:opacity .5s}
+.cl-phone{position:relative;width:min(390px,86vw);aspect-ratio:390/844;border-radius:46px;padding:5px;background:#120d0a;box-shadow:0 0 0 2px #3b2c22,0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(224,180,85,.35)}
+.cl-screen{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#fbf9f6;padding:0 10px}
+.cl-phone iframe{width:100%;height:100%;border:0;background:#fbf9f6;display:block}
+.cl-phone .ld{position:absolute;inset:0;display:grid;place-items:center;background:#fbf9f6;color:#58240e;font:500 28px var(--cs);letter-spacing:.2em;pointer-events:none;transition:opacity .5s}
 .cl-phone.on .ld{opacity:0}
-.cl-scr{position:absolute;inset:12px;border-radius:41px;overflow:hidden;background:#fbf9f6;cursor:pointer}.cl-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.cl-scr img.on{opacity:1}
+.cl-scr{position:absolute;inset:0 10px;overflow:hidden;background:#fbf9f6;cursor:pointer}.cl-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.cl-scr img.on{opacity:1}
 .cl-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}.cl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.3);cursor:pointer;transition:width .3s,background .3s}.cl-dots button[aria-pressed=true]{width:28px;background:linear-gradient(100deg,#e0b455,#b8672f)}
 .cl-hint{margin-top:16px;font:500 13px var(--cr);color:#cdbba6;text-align:center}
 .cl-gtabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
@@ -4361,7 +4362,7 @@ CUSTOM["collete"]={light:true,
    <p class="cl-p">${CL_LIVE()?"This is the working app, running right here. Tap around: browse the collections, open a wallpaper and adjust it, send a sticker, or type on a keyboard.":"A walk through the main screens. Tap the phone to flip through them, or open the full app."}</p>
    <ul class="cl-feat"><li>Four artist collections with static and animated wallpapers</li><li>Brightness, vignette and blur before you set a wallpaper</li><li>Sticker packs you can send straight into a chat</li><li>Keyboards in each artist's style, in 26 languages on Android</li></ul>
    <a class="cl-open" href="${CL_LIVE()?"collete-app/index.html?lang=en":"https://claude.ai/artifact/VAwy8eVDNJv9Zj1kkDqt91"}" target="_blank" rel="noopener">Open full screen ↗</a></div>
-  <div class="cl-stage"><div class="cl-phone" id="clPh">${CL_LIVE()?`<iframe id="clFr" title="COLLETE app demo" data-src="collete-app/index.html?lang=en" loading="lazy"></iframe><div class="ld">COLLETE</div>`:`<div class="cl-scr" id="clScr">${CL_SCR.map((s,k)=>`<img src="img/cl/s/${s[0]}.webp" alt="${s[1]} screen" class="${k?"":"on"}" loading="lazy">`).join("")}</div>`}</div>${CL_LIVE()?`<p class="cl-hint">Scroll inside the phone · tap to explore</p>`:`<div class="cl-dots" id="clDots">${CL_SCR.map((s,k)=>`<button type="button" aria-label="${s[1]}" aria-pressed="${k===0}"></button>`).join("")}</div>`}</div>
+  <div class="cl-stage"><div class="cl-phone" id="clPh"><div class="cl-screen">${CL_LIVE()?`<iframe id="clFr" title="COLLETE app demo" data-src="collete-app/index.html?lang=en" loading="lazy"></iframe><div class="ld">COLLETE</div>`:`<div class="cl-scr" id="clScr">${CL_SCR.map((s,k)=>`<img src="img/cl/s/${s[0]}.webp" alt="${s[1]} screen" class="${k?"":"on"}" loading="lazy">`).join("")}</div>`}</div></div>${CL_LIVE()?`<p class="cl-hint">Scroll inside the phone · tap to explore</p>`:`<div class="cl-dots" id="clDots">${CL_SCR.map((s,k)=>`<button type="button" aria-label="${s[1]}" aria-pressed="${k===0}"></button>`).join("")}</div>`}</div>
  </div></section>
 
  <section class="cl-sec"><div class="wrap">
