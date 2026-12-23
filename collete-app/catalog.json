@@ -1,0 +1,82 @@
+{
+ "v": 4,
+ "free": {
+  "wallpapers": 2,
+  "live": 0,
+  "stickers": true,
+  "keyboards": 0,
+  "keyboardIds": [
+   "klimt:0",
+   "vangogh:0",
+   "monet:0",
+   "hokusai:0"
+  ],
+  "ids": [
+   "vv1"
+  ]
+ },
+ "products": {
+  "items": [
+   "wp_afa6b3fd",
+   "wp_b0d13c1b",
+   "wp_e54e1aa1",
+   "wp_55e64300",
+   "wp_1232f40d",
+   "wp_7fd60cfb",
+   "wp_4de4a8e5",
+   "wp_bd6fdd3f",
+   "wp_d712492c",
+   "wp_f4d57101",
+   "wp_ca55fc99",
+   "wp_b3354f70",
+   "wp_336c1dbc",
+   "wp_7bb30e1b",
+   "live_vk1",
+   "live_vv1",
+   "live_vm1",
+   "wp_qk1",
+   "wp_qk2",
+   "wp_qk3",
+   "wp_qv1",
+   "wp_qv2",
+   "wp_qv3",
+   "wp_qm1",
+   "wp_qm2",
+   "wp_qm3",
+   "wp_hw3",
+   "wp_hw4",
+   "wp_hw5",
+   "wp_hw6",
+   "wp_hw7",
+   "wp_hw8",
+   "kb_klimt_2",
+   "kb_klimt_3",
+   "kb_vangogh_2",
+   "kb_vangogh_3",
+   "kb_monet_2",
+   "kb_monet_3",
+   "kb_hokusai_2",
+   "kb_hokusai_3",
+   "stk_klimt",
+   "stk_vangogh",
+   "stk_monet",
+   "stk_hokusai",
+   "artist_klimt",
+   "artist_vangogh",
+   "artist_monet",
+   "artist_hokusai"
+  ]
+ },
+ "fallbackPrices": {
+  "wallpaper": "$1.99",
+  "live": "$2.99",
+  "keyboard": "$3.99",
+  "stickers": "$4.99",
+  "artist": "$19.99"
+ },
+ "sale": {
+  "on": false,
+  "until": "",
+  "pct": 0
+ }
+}
