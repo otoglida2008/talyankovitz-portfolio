@@ -65,15 +65,28 @@
   ]
  },
  "fallbackPrices": {
-  "wallpaper": "$1.99",
-  "live": "$2.99",
-  "keyboard": "$3.99",
-  "stickers": "$4.99",
-  "artist": "$19.99"
+  "wallpaper": "$0.99",
+  "live": "$1.99",
+  "keyboard": "$2.99",
+  "stickers": "$2.99",
+  "artist": "$9.99"
  },
  "sale": {
-  "on": false,
-  "until": "",
-  "pct": 0
+  "on": true,
+  "until": "2027-01-31",
+  "pct": 0,
+  "label": {
+   "en": "Launch price",
+   "he": "מחיר השקה",
+   "es": "Precio de lanzamiento",
+   "fr": "Prix de lancement",
+   "de": "Einführungspreis",
+   "it": "Prezzo di lancio",
+   "pt": "Preço de lançamento",
+   "ru": "Стартовая цена",
+   "ja": "発売記念価格",
+   "ko": "출시 기념가",
+   "ar": "سعر الإطلاق"
+  }
  }
 }
