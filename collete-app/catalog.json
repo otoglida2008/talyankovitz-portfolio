@@ -3,16 +3,13 @@
  "free": {
   "wallpapers": 2,
   "live": 0,
-  "stickers": true,
+  "stickers": false,
   "keyboards": 0,
   "keyboardIds": [
    "klimt:0",
    "vangogh:0",
    "monet:0",
    "hokusai:0"
-  ],
-  "ids": [
-   "vv1"
   ]
  },
  "products": {
