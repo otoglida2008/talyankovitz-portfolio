@@ -4687,6 +4687,34 @@ fromHash();
  document.documentElement.addEventListener("mouseleave",()=>dot.classList.add("out"));addEventListener("blur",()=>dot.classList.add("out"));
 };
  addEventListener("pointermove",function go(e){if(e.pointerType==="touch")return;removeEventListener("pointermove",go);brushInit()},{passive:true})}
+
+/* ---------- private visit stats: cookieless, served by our own server (/api/t, /stats) ---------- */
+(()=>{let off=false;try{if(new URLSearchParams(location.search).has("notrack"))localStorage.setItem("ty_owner","1");off=localStorage.getItem("ty_owner")==="1"}catch(_){}
+ if(off||/claude|localhost|127\.0\.0\.1/i.test(location.hostname)||location.protocol==="file:")return;
+ let sid;try{sid=sessionStorage.getItem("ty_s");if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("ty_s",sid)}}catch(_){sid=Math.random().toString(36).slice(2,12)}
+ const send=o=>{o.s=sid;const b=JSON.stringify(o);try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/t",new Blob([b],{type:"text/plain"})))return}catch(_){}try{fetch("/api/t",{method:"POST",body:b,keepalive:true}).catch(()=>{})}catch(_){}};
+ const dev=innerWidth<=700?"Mobile":(innerWidth<=1440&&matchMedia("(any-pointer: coarse)").matches)?"Tablet":"Desktop";
+ let ref="";try{const r=document.referrer&&new URL(document.referrer);if(r&&r.hostname!==location.hostname)ref=r.hostname.replace(/^www\./,"")}catch(_){}
+ try{const u=new URLSearchParams(location.search).get("utm_source");if(u)ref=u}catch(_){}
+ send({e:"visit",ref,dev,lang:navigator.language||"",path:location.hash||"/"});
+ let cur=null,hs=0;
+ const flush=()=>{if(!cur)return;const sec=Math.round((Date.now()-cur.t0)/1000);send({e:"project_time",p:cur.id,n:cur.name,sec,sc:cur.sc});cur=null};
+ const start=(p,fresh)=>{cur={id:p.id,name:p.t,t0:Date.now(),sc:0};if(fresh)send({e:"project",p:p.id,n:p.t})};
+ const oP=openP;openP=function(i){flush();if(P[i])start(P[i],true);return oP.apply(this,arguments)};
+ const cP=closeP;closeP=function(){flush();return cP.apply(this,arguments)};
+ const oF=openFeed;openFeed=function(){send({e:"feed"});return oF.apply(this,arguments)};
+ const md=document.getElementById("modal");if(md)md.addEventListener("scroll",()=>{if(!cur)return;const v=Math.round((md.scrollTop+md.clientHeight)/Math.max(1,md.scrollHeight)*100);if(v>cur.sc)cur.sc=v},{passive:true});
+ let paused=null;
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){if(cur){paused=P.find(x=>x.id===cur.id);flush()}}else if(paused){if(md&&!md.hidden)start(paused,false);paused=null}});
+ addEventListener("pagehide",flush);
+ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a,button");if(!a)return;const h=a.getAttribute("href")||"";
+  if(/TalYankovitz_CV\.pdf/.test(h))send({e:"cv"});
+  else if(a.id==="mailLink")send({e:"email_menu"});
+  else if(a.closest("#mailMenu"))send({e:"email",x:a.id==="mailCopy"?"copy":/google/.test(h)?"Gmail":/outlook/.test(h)?"Outlook":"Mail app"});
+  else if(/^mailto:/.test(h))send({e:"email",x:"Mail app"});
+  else if(/linkedin\.com/.test(h))send({e:"linkedin"})},true);
+ const so=document.getElementById("sent");if(so)new MutationObserver(()=>{const ok=/Thanks/.test(so.textContent);if(ok&&!so.dataset.t){so.dataset.t="1";send({e:"contact"})}else if(!ok)delete so.dataset.t}).observe(so,{childList:true,subtree:true,characterData:true});
+})();
 </script>
 
 </body>
