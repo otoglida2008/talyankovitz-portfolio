@@ -2602,10 +2602,6 @@ html.brush input,html.brush textarea{cursor:text!important}
 /* ======================= COLLETE ======================= */
 /* ===== VOX RUSH project page ===== */
 .vr{--vp:#ff3fae;--vv:#8c3dff;--vg:#ffc93c;--vc:#35e0ff;--vb:#12081f;--vt:#f7effd;--vm:#b9a8cf;background:radial-gradient(1200px 700px at 85% 10%,rgba(140,61,255,.18),transparent 60%),radial-gradient(900px 600px at 0% 60%,rgba(255,63,174,.12),transparent 60%),var(--vb);color:var(--vt)}
-.vr-hero .bgi img{object-position:50% 30%}
-.vr-hero:after{background:linear-gradient(0deg,#12081f 4%,rgba(18,8,31,.72) 42%,rgba(18,8,31,.1)),linear-gradient(90deg,rgba(18,8,31,.78),transparent 68%)}
-.vr-logo{display:block;width:min(430px,78vw);height:auto;margin:10px 0 6px;filter:drop-shadow(0 10px 30px rgba(255,63,174,.45))}
-.vr-tag{font:900 italic clamp(18px,2vw,26px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px;background:linear-gradient(90deg,#fff,#ffc1e6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vr-sec{padding-block:clamp(64px,9vw,130px);border-top:1px solid rgba(255,255,255,.08);position:relative}
 .vr-k{display:inline-block;font:800 12px var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--vp)}
 .vr-h{font:900 italic clamp(32px,4.4vw,62px)/.98 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 20px;text-wrap:balance}
@@ -2658,6 +2654,80 @@ html.brush input,html.brush textarea{cursor:text!important}
 .vr-end{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-block:clamp(60px,8vw,110px) 20px}
 .vr-end img{width:min(300px,70vw);height:auto;filter:drop-shadow(0 12px 30px rgba(255,63,174,.5))}
 .vr-end span{font:700 13px var(--grot);letter-spacing:.2em;text-transform:uppercase;color:var(--vm)}
+.vr{overflow-x:clip}
+.vrx{position:relative;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;max-height:1200px;overflow:hidden;isolation:isolate;background:#12081f;--mx:0;--my:0;--hy:56%;--vx:66%}
+.vrx canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vrx-sky{position:absolute;left:0;right:0;top:0;height:var(--hy);overflow:hidden}
+.vrx-sky img{max-width:none;position:absolute;left:-3%;bottom:0;width:106%;height:130%;object-fit:cover;object-position:50% 100%;transform:translate(calc(var(--mx)*-18px),23%)}
+.vrx-isl{position:absolute;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(40,0,70,.55));animation:vrfloat 6s ease-in-out infinite;translate:calc(var(--mx)*-40px) calc(var(--my)*-20px)}
+.vrx-isl.a{left:40%;top:30%;width:clamp(120px,15vw,280px)}
+.vrx-isl.b{right:1%;top:24%;width:clamp(130px,17vw,310px);animation-delay:-2s}
+.vrx-isl.c{left:-3%;top:38%;width:clamp(110px,14vw,270px);animation-delay:-4s}
+.vrx-burst{position:absolute;left:var(--vx);top:38%;width:min(90vw,1000px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,225,245,.65),rgba(255,63,174,.3) 30%,transparent 65%);animation:vrpulse 2.4s ease-in-out infinite;pointer-events:none}
+.vrx-runner{position:absolute;left:var(--vx);bottom:-1%;height:93%;translate:-46% 0;pointer-events:none}
+.vrx-runner>div{height:100%;animation:vrdash .9s cubic-bezier(.16,1,.3,1) both}
+.vrx-runner img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 0 20px rgba(255,120,210,.6)) drop-shadow(0 24px 40px rgba(20,0,40,.6))}
+.vrx-copy{position:absolute;left:clamp(16px,4vw,72px);top:50%;translate:calc(var(--mx)*-14px) -50%;width:min(44vw,640px);display:flex;flex-direction:column;align-items:flex-start}
+.vrx-logo{display:block;width:100%;height:auto;rotate:-4deg;filter:drop-shadow(0 24px 34px rgba(20,0,40,.7));animation:vrslam .8s cubic-bezier(.2,1.5,.4,1) .15s both}
+.vrx-tag{margin:14px 0 0 6%;padding:.55em 1.1em;background:#ffc93c;color:#2a0845;font:900 italic clamp(14px,1.9vw,28px)/1.1 var(--display);text-transform:uppercase;transform:rotate(-4deg) skewX(-8deg);box-shadow:7px 7px 0 #ff2f9d;animation:vrslide .7s cubic-bezier(.16,1,.3,1) .6s both}
+.vrx-hud{position:absolute;right:clamp(14px,3vw,48px);top:84px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.vrx-hud span{display:flex;align-items:center;gap:9px;padding:6px 16px 6px 8px;border-radius:99px;background:rgba(30,6,50,.78);border:2px solid #ff5fb8;font:900 italic 20px var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.vrx-hud img{width:28px;height:28px;object-fit:contain}
+@media(max-width:760px){.vrx{--hy:40%;--vx:50%;height:calc(100svh - 62px);min-height:580px;max-height:980px}
+ .vrx-sky img{transform:translate(0,20%);width:190%;left:-45%}
+ .vrx-runner{height:67%;bottom:23%;translate:-48% 0}
+ .vrx-copy{left:0;right:0;top:auto;bottom:2%;width:auto;translate:0 0;align-items:center}
+ .vrx-logo{width:min(76vw,380px,40svh)}.vrx-tag{margin:2px 0 0}
+ .vrx-isl.a{left:62%;top:21%}.vrx-isl.b{right:-6%;top:32%}.vrx-isl.c{top:25%}}
+@keyframes vrfloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(var(--r,0deg))}}
+@keyframes vrpulse{50%{opacity:.6;scale:1.08}}
+@keyframes vrdash{from{transform:translateY(16%) scale(.7);opacity:0;filter:blur(12px)}}
+@keyframes vrslam{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
+@keyframes vrslide{from{translate:-120% 0;opacity:0}}
+@keyframes vrmarq{to{transform:translateX(-50%)}}
+.vr-tapes{position:relative;height:clamp(110px,12vw,170px);overflow:hidden;z-index:2}
+.vr-tape{position:absolute;left:-5%;width:110%;top:50%;overflow:hidden;white-space:nowrap;padding:.5em 0;font:900 italic clamp(18px,2.6vw,36px)/1 var(--display);text-transform:uppercase;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.vr-tape.a{background:linear-gradient(90deg,#ff2f9d,#ff5fb8);color:#fff;transform:translateY(-50%) rotate(-2.6deg);z-index:1}
+.vr-tape.b{background:#ffc93c;color:#2a0845;transform:translateY(-50%) rotate(2.6deg)}
+.vr-tape>div{display:inline-flex;align-items:center;gap:.8em;padding-right:.8em;animation:vrmarq 30s linear infinite}
+.vr-tape.b>div{animation-direction:reverse;animation-duration:36s}
+.vr-tape i{font-style:normal;font-size:.7em}
+.vr-intro{padding-block:clamp(36px,5vw,70px)}
+.vr-intro .ov{font-size:clamp(20px,2.3vw,34px);line-height:1.4;max-width:34em}
+.vr-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:16px;padding-block:24px}
+.vr-stage>.vr-ph{rotate:3deg;transition:rotate .5s,scale .5s}
+.flip .vr-stage>.vr-ph{rotate:-3deg}
+.vr-stage>.vr-ph:hover{rotate:0deg;scale:1.03}
+.vr-fl{position:absolute;z-index:2;height:auto;pointer-events:none;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));animation:vrfloat 5s ease-in-out infinite;transform:rotate(var(--r,0deg))}
+.vr-play{background:linear-gradient(180deg,rgba(255,63,174,.14),transparent 40%),repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.025) 60px 62px)}
+.vr-play .vr-run{padding-block:24px 14px}
+.vr-play figure{transition:translate .4s,rotate .4s}
+.vr-play figure:nth-child(odd){rotate:-2.5deg}.vr-play figure:nth-child(even){rotate:2.5deg;translate:0 22px}
+.vr-play figure:hover{rotate:0deg;translate:0 -8px}
+.vr-ph video{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;background:#1c0733}
+.vr-rides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:70px}
+@media(max-width:760px){.vr-rides{grid-template-columns:minmax(0,1fr);gap:64px;max-width:420px;margin-inline:auto;margin-top:64px}}
+.vr-ride{position:relative;margin:0;aspect-ratio:4/5}
+.vr-ride .bg{position:absolute;inset:8% 0 0;border-radius:28px;overflow:hidden;background:linear-gradient(165deg,var(--a),var(--z));transform:skewY(-4deg);box-shadow:0 40px 60px -36px var(--a)}
+.vr-ride .bg:before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.12) 0 6deg,transparent 6deg 18deg);animation:vrspin 40s linear infinite}
+.vr-ride .bg span{position:absolute;left:50%;top:6%;translate:-50% 0;font:900 italic clamp(40px,5.4vw,92px)/1 var(--display);text-transform:uppercase;color:rgba(255,255,255,.28);white-space:nowrap}
+.vr-ride img{position:absolute;left:50%;bottom:13%;translate:-50% 0;height:92%;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 26px rgba(20,0,40,.55));transition:scale .45s cubic-bezier(.2,1.4,.4,1),rotate .45s}
+.vr-ride:hover img{scale:1.09;rotate:-3deg}
+.vr-ride figcaption{position:absolute;left:18px;right:18px;bottom:3%;padding:12px 16px;border-radius:16px;background:rgba(24,5,42,.86);display:flex;flex-direction:column;gap:2px}
+.vr-ride figcaption b{font:900 italic 20px var(--display);text-transform:uppercase}.vr-ride figcaption span{font-size:13px;color:#e3d7f0}
+@keyframes vrspin{to{transform:rotate(1turn)}}
+.vr-rows{display:flex;flex-direction:column;gap:22px;margin-top:44px;overflow:hidden;padding-block:26px;rotate:-2deg;width:104%;margin-left:-2%}
+.vr-row>div{display:flex;width:max-content;animation:vrmarq 45s linear infinite}
+.vr-row.r>div{animation-direction:reverse}
+.vr-row figure{position:relative;margin:0 18px 0 0;width:clamp(150px,17vw,260px);aspect-ratio:2/3;border-radius:20px;overflow:hidden;border:2px solid rgba(255,255,255,.18);flex:none}
+.vr-row img{display:block;width:100%;height:100%;object-fit:cover}
+.vr-row figcaption{position:absolute;left:10px;bottom:10px;padding:5px 11px;background:#ffc93c;color:#2a0845;font:900 italic 13px var(--display);text-transform:uppercase;transform:skewX(-8deg)}
+.vr-row:hover>div,.vr-tape:hover>div{animation-play-state:paused}
+.vr .vr-did article{transform:skewY(-1.5deg);border-width:2px}
+.vr .vr-did article:hover{transform:skewY(0) translateY(-8px) scale(1.03);box-shadow:0 30px 50px -26px #ff3fae}
+.vr .vr-did i{display:inline-block;padding:4px 12px;background:#ffc93c;color:#2a0845;transform:skewX(-10deg)}
+.vr .vr-end .go{width:min(200px,44vw);animation:vrpulse 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.vr *,.vr *:before{animation:none!important}.vr-row,.vr-tape{overflow-x:auto}}
 .cl{--cb:#fbf7ef;--ci:#24160d;--cbr:#58240e;--cm:#7a6b5e;--cg:linear-gradient(100deg,#e0b455,#b8672f);--cs:"Cormorant Garamond",Georgia,serif;--cr:"Rubik","Manrope",system-ui,sans-serif;background:var(--cb);color:var(--ci);font-family:var(--cr)}
 .cl .cl-hero{color:#fff}
 .cl .cl-hero:after{background:linear-gradient(0deg,rgba(20,12,6,.92) 4%,rgba(20,12,6,.55) 42%,rgba(20,12,6,.05)),linear-gradient(90deg,rgba(20,12,6,.85),rgba(20,12,6,.2) 55%,transparent 75%)}
@@ -2909,7 +2979,7 @@ const P=[
 ];
 /* Hidden projects: remove an id from this list to bring the project back (site + feed). 256327531 = Alina Vox Branding, 256048443 = Lonestar Casino Campaign */
 const HIDDEN=["256327531","256048443"];for(let k=P.length-1;k>=0;k--)if(HIDDEN.includes(P[k].id))P.splice(k,1);
-const CVQ=id=>id==="256635853"?"?v=2":"";
+const CVQ=id=>id==="256635853"||id==="voxrush"?"?v=2":"";
 const PAGES={"collete": {"o": "An app that turns the phone screen into a personal museum collection for art lovers: wallpapers, stickers and keyboards inspired by Klimt, Van Gogh, Monet and Hokusai.", "s": []}, "tacinema": {"o": "A nostalgic poster series celebrating four legendary Tel Aviv cinemas, Allenby, Ophir, Eden and Mograbi, illustrated from archival photos of the city's golden era.", "s": []}, "logos": {"o": "Logo and identity work for Rochman Jewellery, ChameleonX and toKey: from first sketches to final marks, with a live brand lab that tests every logo on any background and at any size.", "s": []}, "91988853": {"o": "A landing page for logz.io's log-management platform, built on ELK and Kibana: a character-led hero, illustrated feature sections and a clear path to a free trial.", "s": [{"h": "Unlock the real power of ELK", "p": "A character-led hero with a short email sign-up, followed by a row of customer logos.", "img": "s/91988853-1.webp", "w": 1000, "ht": 1240}, {"h": "Features with personality", "p": "Kibana dashboards, built-in alerting and 24/7 support, each shown with real product UI set on warm yellow shapes.", "img": "s/91988853-2.webp", "w": 1000, "ht": 1620}, {"h": "Pricing and sign-up", "p": "Three plans side by side, then one last call to start a free trial.", "img": "s/91988853-3.webp", "w": 1000, "ht": 812}]}, "90659407": {"o": "Illustrated sticker packs for football club keyboard apps: Juventus, Chelsea, Manchester City and Arsenal, with players, fan chants and match moments drawn for chat.", "s": [{"h": "Juventus", "p": "A black-and-gold set of players, chants and match moments for Juve fans.", "img": "s/90659407-1.webp", "w": 1000, "ht": 1416}, {"h": "Chelsea", "p": "Blue stickers built on fan phrases like Pride of London and Come Home.", "img": "s/90659407-2.webp", "w": 1000, "ht": 1416}, {"h": "Manchester City", "p": "A sky-blue set and the store banner for the club's keyboard on Google Play.", "img": "s/90659407-3.webp", "w": 1000, "ht": 750}, {"h": "Arsenal", "p": "Red-and-gold stickers and a launch banner that shows the keyboard in a real chat.", "img": "s/90659407-4.webp", "w": 1000, "ht": 750}]}, "43415675": {"o": "Branding, illustration and app design for GMOJIZ, introduced as the first gay keyboard: a sticker keyboard for sending love, pride and humor from any app.", "s": [{"h": "Introducing the first gay keyboard", "p": "The launch visual: the GMOJIZ logo, the keyboard and the in-app sticker market.", "img": "s/43415675-1.webp", "w": 1000, "ht": 525}, {"h": "The keyboard", "p": "Illustrated stickers sorted by theme, ready to send from any chat.", "img": "s/43415675-2.webp", "w": 1000, "ht": 525}, {"h": "Onboarding", "p": "Setup screens that take new users from install to their first sticker.", "img": "s/43415675-3.webp", "w": 640, "ht": 1136}, {"h": "Use it everywhere", "p": "Store screenshots that show the stickers working right inside the keyboard.", "img": "s/43415675-4.webp", "w": 750, "ht": 1334}]}, "255158251": {"o": "User-acquisition and store creatives for Travel Town, Reality Bay and Family Island: video ads, live playable ads, static banners and app-store screenshot sets.", "s": [{"h": "Travel Town & Family Bay", "p": "Casual UA creatives built around warm, character-led storytelling.", "img": "s/255158251-1.webp", "w": 1000, "ht": 787}, {"h": "What I did", "p": "ASO design, playable ads, static ads and animation ads across one campaign world.", "img": "s/255158251-2.webp", "w": 1000, "ht": 612}, {"h": "ASO design", "p": "App store screenshots that sell the game in the first swipe.", "img": "s/255158251-3.webp", "w": 1000, "ht": 931}, {"h": "Jelly Button", "p": "A bright puzzle concept with candy colors, playful characters and satisfying combos.", "img": "s/255158251-4.webp", "w": 1000, "ht": 590}, {"h": "Slide & Merge", "p": "Creatives for a slide-and-merge puzzle, from key art to in-game screens.", "img": "s/255158251-5.webp", "w": 1000, "ht": 960}, {"h": "Small stories, big moments", "p": "Short animated videos, taken from storyboard sketches to finished frames.", "img": "s/255158251-6.webp", "w": 1000, "ht": 1464}, {"h": "Static creatives", "p": "Ad variations for Travel Town and Family Bay with clear, playful calls to action.", "img": "s/255158251-7.webp", "w": 1000, "ht": 1896}]}, "255246047": {"o": "Brand and marketing design at Taboola: a careers landing page, a paid-media eBook and its ads, sales kickoff event design, a product icon set and sales presentations.", "s": [{"h": "Creative work that moves people", "p": "A body of work that connects brand, product and people.", "img": "s/255246047-1.webp", "w": 1000, "ht": 629}, {"h": "What I did", "p": "Landing pages, paid and organic social ads, sales and executive presentations, data-driven case studies and event design.", "img": "s/255246047-2.webp", "w": 1000, "ht": 491}, {"h": "A visual language for a bigger story", "p": "A custom icon set that gives the brand one consistent visual vocabulary.", "img": "s/255246047-3.webp", "w": 1000, "ht": 1675}, {"h": "A warm welcome to what's next", "p": "A landing page that welcomes new people into Taboola.", "img": "s/255246047-4.webp", "w": 1000, "ht": 835}, {"h": "Our story", "p": "Storytelling pages that explain who Taboola is and how it helps people discover.", "img": "s/255246047-5.webp", "w": 1000, "ht": 1063}, {"h": "A 360° view", "p": "Culture and benefits communication, from illustration to web.", "img": "s/255246047-6.webp", "w": 1000, "ht": 1616}, {"h": "Copa América 2019 app", "p": "A sales and product presentation with country-by-country support.", "img": "s/255246047-7.webp", "w": 1000, "ht": 1202}, {"h": "Second screen", "p": "The companion app experience, presented across devices.", "img": "s/255246047-8.webp", "w": 1000, "ht": 878}, {"h": "SKO 2020 Sales Kickoff", "p": "A high-impact presentation system for the annual sales kickoff.", "img": "s/255246047-9.webp", "w": 1000, "ht": 1279}, {"h": "SKO 2020 event design", "p": "Stage, screens and signage that carried the kickoff theme through the venue.", "img": "s/255246047-10.webp", "w": 1000, "ht": 1649}]}, "255156359": {"o": "Brand, product and campaign design for an EV charging platform under one line: Always be in charge.", "s": [{"h": "Always be in charge", "p": "Hero visuals that set the tone: confident, dark and electric.", "img": "s/255156359-1.webp", "w": 1000, "ht": 1493}, {"h": "One platform, everywhere", "p": "Residential and commercial solutions across desktop, tablet and mobile.", "img": "s/255156359-2.webp", "w": 1000, "ht": 2126}, {"h": "Powering confidence in every moment", "p": "A unified campaign that carries the message from digital to print.", "img": "s/255156359-3.webp", "w": 1000, "ht": 1151}, {"h": "Social & outdoor", "p": "Campaign assets adapted for social media and outdoor placements.", "img": "s/255156359-4.webp", "w": 1000, "ht": 1441}]}, "256327531": {"o": "Branding and a visual world for the artist Alina Vox: logo, typography, color and key art for releases and music videos.", "s": [{"h": "About the project", "p": "A neon-noir visual world built around the artist.", "img": "s/256327531-1.webp", "w": 1000, "ht": 1693}, {"h": "Color & typography", "p": "A bold pink-and-black palette with display type to match.", "img": "s/256327531-2.webp", "w": 1000, "ht": 632}, {"h": "Branding, logo & icons", "p": "A logo and icon set that works on merch, covers and screens.", "img": "s/256327531-3.webp", "w": 1000, "ht": 595}, {"h": "Fast Car", "p": "Key art for the Fast Car release.", "img": "s/256327531-4.webp", "w": 1000, "ht": 823}, {"h": "Huge in Japan", "p": "Storyboard frames and key visuals for the Huge in Japan music video.", "img": "s/256327531-5.webp", "w": 1000, "ht": 768}]}, "256349533": {"o": "A new brand and product for Rtbid, a market-intelligence platform for ad tech: logo, color system, typography, social post templates, branded touchpoints and the desktop and mobile dashboards", "s": [{"h": "Everything in one place", "p": "A single home for real-time performance data.", "img": "s/256349533-1.webp", "w": 1000, "ht": 789}, {"h": "Smarter bidding for a faster future", "p": "Brand messaging built on real-time performance, scalable growth and full control.", "img": "s/256349533-2.webp", "w": 1000, "ht": 790}, {"h": "Desktop dashboard", "p": "Traffic, revenue and key metrics in one readable view.", "img": "s/256349533-3.webp", "w": 1000, "ht": 1242}, {"h": "Performance on the go", "p": "A mobile dashboard that keeps the key numbers one tap away.", "img": "s/256349533-4.webp", "w": 1000, "ht": 1288}]}, "256635853": {"o": "Brand and web design for Drone Image Bank Israel, a library of aerial photography and video.", "s": [{"h": "A world of aerial stories", "p": "Key visuals that put the footage first.", "img": "s/256635853-1.webp", "w": 1000, "ht": 761}, {"h": "About the project", "p": "A platform for discovering aerial footage, built around search and browsing.", "img": "s/256635853-2.webp", "w": 1000, "ht": 770}, {"h": "Brand identity", "p": "Logo, colors and type for a clean, cinematic brand.", "img": "s/256635853-3.webp", "w": 1000, "ht": 736}, {"h": "Homepage & items gallery", "p": "Browsing by category, from nature to cities.", "img": "s/256635853-4.webp", "w": 1000, "ht": 858}, {"h": "Mobile experience", "p": "Homepage, items gallery and video page designed for the phone.", "img": "s/256635853-5.webp", "w": 1000, "ht": 1645}, {"h": "Launch visuals", "p": "Social and marketing assets for the platform launch.", "img": "s/256635853-6.webp", "w": 1000, "ht": 807}]}, "256048443": {"o": "A digital campaign for Lonestar Casino built around a Match 3 playable ad.", "s": [{"h": "Match 3. Play big. Live bolder.", "p": "Key art that drops the brand into a neon desert night.", "img": "s/256048443-1.webp", "w": 1000, "ht": 759}, {"h": "Turning a casino brand into a campaign world", "p": "One story across characters, color and motion.", "img": "s/256048443-2.webp", "w": 1000, "ht": 686}, {"h": "From scroll to play", "p": "An 8-second playable journey: hook, action, payoff, conversion.", "img": "s/256048443-3.webp", "w": 1000, "ht": 1835}, {"h": "From acquisition to experience", "p": "A responsive landing page that continues the campaign after the tap.", "img": "s/256048443-4.webp", "w": 1000, "ht": 1650}]}, "255288579": {"o": "Tutorial screens and a brand character for Blink, a gaming app, designed to welcome new players.", "s": [{"h": "Play more than games", "p": "A charismatic character who guides players into the app.", "img": "s/255288579-1.webp", "w": 1000, "ht": 519}, {"h": "What I had to create", "p": "A short, engaging in-app tutorial that explains several features simply.", "img": "s/255288579-2.webp", "w": 1000, "ht": 766}, {"h": "The tutorial flow", "p": "Three steps: introduce, show the possibilities, drive action.", "img": "s/255288579-3.webp", "w": 1000, "ht": 820}, {"h": "Design direction", "p": "Gaming energy with a clean, modern UI: dark backgrounds, vibrant orange and a memorable character.", "img": "s/255288579-4.webp", "w": 1000, "ht": 332}, {"h": "Good games, better people", "p": "A tutorial that opens the door to a bigger community.", "img": "s/255288579-5.webp", "w": 1000, "ht": 447}]}, "255370189": {"o": "Brand and product design for WeaponLogic: mobile and desktop tools that turn field data into control.", "s": [{"h": "Real data. Real control.", "p": "A brand built on precision and trust.", "img": "s/255370189-1.webp", "w": 1000, "ht": 683}, {"h": "From weapons to intelligence", "p": "End-to-end design: product, brand identity, marketing and design system.", "img": "s/255370189-2.webp", "w": 1000, "ht": 506}, {"h": "Visual foundations", "p": "A red-and-black palette with Inter for clarity in the field.", "img": "s/255370189-3.webp", "w": 1000, "ht": 496}, {"h": "Field power in your hands", "p": "Mobile screens for scanning, weapon details and live data.", "img": "s/255370189-4.webp", "w": 1000, "ht": 1424}, {"h": "Powerful oversight, made simple", "p": "A desktop system for weapon details and usage statistics.", "img": "s/255370189-5.webp", "w": 1000, "ht": 1816}, {"h": "User management & service", "p": "Roles, permissions and maintenance in one place.", "img": "s/255370189-6.webp", "w": 1000, "ht": 1038}, {"h": "Campaign", "p": "Marketing visuals that carry the brand into the field.", "img": "s/255370189-7.webp", "w": 1000, "ht": 1818}]}, "255155891": {"o": "An Instagram Story campaign and landing page for Tokyo Games 2020.", "s": [{"h": "Design better. Faster. Together.", "p": "A campaign line that moves as fast as the athletes.", "img": "s/255155891-1.webp", "w": 1000, "ht": 585}, {"h": "About the project", "p": "A digital celebration of human potential.", "img": "s/255155891-2.webp", "w": 1000, "ht": 626}, {"h": "Bold colors, bigger moves", "p": "Magenta, violet and cyan with energetic typography.", "img": "s/255155891-3.webp", "w": 1000, "ht": 669}, {"h": "The campaign", "p": "Instagram Stories with motion-led layouts.", "img": "s/255155891-4.webp", "w": 1000, "ht": 1423}, {"h": "From stories to experience", "p": "A landing page that continues the story beyond the feed.", "img": "s/255155891-5.webp", "w": 1000, "ht": 1167}]}, "256352865": {"o": "Website and brand design for Nirit Cohen, a career strategist, speaker and consultant.", "s": [{"h": "Website design", "p": "A digital home for a career strategist and speaker.", "img": "s/256352865-1.webp", "w": 1000, "ht": 761}, {"h": "A brand for a changing world of work", "p": "A warm, confident identity with editorial type.", "img": "s/256352865-2.webp", "w": 1000, "ht": 809}, {"h": "The website", "p": "A responsive site across desktop and tablet.", "img": "s/256352865-3.webp", "w": 1000, "ht": 1696}, {"h": "Mobile", "p": "Hebrew mobile pages for content, events and contact.", "img": "s/256352865-4.webp", "w": 1000, "ht": 1033}, {"h": "One brand across platforms", "p": "Social and presentation assets in one consistent language.", "img": "s/256352865-5.webp", "w": 1000, "ht": 948}]}, "256868527": {"o": "Illustrated beer coasters celebrating vintage Israeli soccer stars.", "s": []}};
 const CATS=["All","Gaming","Marketing","UI/UX","Branding","Illustration","Art Direction","Social"];
 /* ================================================================ */
@@ -4461,43 +4531,89 @@ const VR_FEAT=[
  {k:"Pets",h:"A best friend <em>on every road.</em>",p:"A pet runs beside Alina and brings back prizes from the other lanes. Each one has its own speed and fetch level, so choosing a pet is also choosing a play style.",l:["Kitten, Chihuahua, Paris Poodle, Tiger Cub and Jaguar","Bought with coins, upgraded by playing","Drawn in the same glossy style as the rest of the game"],img:[["pets","Pet shop screen"]]},
  {k:"Card album",h:"Collect <em>the whole world.</em>",p:"Cards turn up on the road and at the finish line. Each city has its own page of six, from common to five-star rare. Duplicates can be traded for coins, and a full page opens a treasure chest.",l:["42 cards across seven cities","Rarity in stars, with traded copies worth coins","A scrapbook look for every city"],img:[["cards","Miami album page"],["cards2","Paris album page, in progress"]]}];
 const VR_SPL=[["home","Home","Key art"],["start","Miami","Stage 1"],["paris","Paris","Stage 2"],["dubai","Dubai","Stage 3"],["tokyo","Tokyo","Stage 4"],["rio","Rio","Stage 5"],["rome","Rome","Stage 6"],["monaco","Monaco","Stage 7"],["xmas","Christmas Road","Bonus road"],["retro","Back to the 80s","Bonus road"]];
+/* VOX RUSH animated road (hero) */
+function vrScene(back,front,coin,o){
+ const b=back.getContext("2d"),f=front.getContext("2d"),{W,H,hy,vx,t}=o,D=H-hy,wb=Math.max(W*.42,D*1.15);
+ b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+ const X=(l,z)=>vx+l*wb/z,Y=z=>hy+D/z,poly=(c,p,s)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle=s;c.fill()};
+ let g=b.createLinearGradient(0,hy,0,H);g.addColorStop(0,"#7a1d8f");g.addColorStop(.18,"#350d60");g.addColorStop(1,"#12081f");b.fillStyle=g;b.fillRect(0,hy,W,D);
+ g=b.createLinearGradient(0,hy,0,H);g.addColorStop(0,"#ff5fb8");g.addColorStop(.12,"#6b1a80");g.addColorStop(1,"#1c0733");
+ poly(b,[[X(-1,40),Y(40)],[X(1,40),Y(40)],[X(1,1),H],[X(-1,1),H]],g);
+ b.globalCompositeOperation="lighter";
+ const m=(a,n)=>((a%n)+n)%n;
+ for(let k=0;k<14;k++){const z=m(k-t*5,14)*.9+.9,y=Y(z),a=Math.min(1,1.4/z);b.strokeStyle=`rgba(255,63,174,${a*.55})`;b.lineWidth=Math.max(1,D*.008/z);
+  b.beginPath();b.moveTo(0,y);b.lineTo(X(-1.08,z),y);b.moveTo(X(1.08,z),y);b.lineTo(W,y);b.stroke()}
+ for(let l=-5;l<=5;l++){if(Math.abs(l)<2)continue;b.strokeStyle="rgba(140,61,255,.45)";b.lineWidth=D*.004;b.beginPath();b.moveTo(X(l*.7,40),Y(40));b.lineTo(X(l*.7,1),H);b.stroke()}
+ for(const s of [-1/3,1/3])for(let k=0;k<12;k++){const z=m(k-t*6,12)+.85,z2=z+.42,w=.014;poly(b,[[X(s-w,z2),Y(z2)],[X(s+w,z2),Y(z2)],[X(s+w,z),Y(z)],[X(s-w,z),Y(z)]],`rgba(255,240,255,${Math.min(.9,1.6/z)})`)}
+ for(const [s,c] of [[-1,"53,224,255"],[1,"255,63,174"]])for(const [w,a] of [[.09,.1],[.045,.28],[.014,1]])poly(b,[[X(s,40),Y(40)],[X(s+w,1),H],[X(s-w,1),H]],`rgba(${c},${a})`);
+ const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+ const R=Math.hypot(W,H)*.75;
+ for(let i=0;i<70;i++){const an=rnd(i)*Math.PI*2,p=m(rnd(i+99)+t*(.5+rnd(i+7)*.6),1),r=R*(.08+p*p),len=r*(.08+.16*p);
+  const c=Math.cos(an),s=Math.sin(an);b.strokeStyle=`rgba(${i%3?"255,170,225":"120,230,255"},${p*.55})`;b.lineWidth=H*.0012*(1+p*2.4);b.beginPath();b.moveTo(vx+c*r,hy+s*r);b.lineTo(vx+c*(r+len),hy+s*(r+len));b.stroke()}
+ b.globalCompositeOperation="source-over";
+ if(coin&&coin.complete&&coin.naturalWidth){
+  const put=(c,x,y,s,ph)=>{const sx=Math.max(.14,Math.abs(Math.cos(t*4+ph)));c.drawImage(coin,x-s*sx/2,y-s/2,s*sx,s)};
+  const list=[];for(let i=0;i<18;i++){const l=(i%2?1:-1)*(i%4<2?.66:.86),z=m(i*.83-t*3.2,15)+.9;list.push([z,l,i])}
+  list.sort((a,c)=>c[0]-a[0]).forEach(([z,l,i])=>{const s=H*.15/z,c=z<1.5?f:b;c.globalAlpha=Math.min(1,(15.9-z)/3);put(c,X(l,z),Y(z)-s*.9,s,i*.7);c.globalAlpha=1})}
+ g=b.createLinearGradient(0,hy-D*.14,0,hy+D*.14);g.addColorStop(0,"rgba(255,90,190,0)");g.addColorStop(.5,"rgba(255,150,220,.75)");g.addColorStop(1,"rgba(255,90,190,0)");b.fillStyle=g;b.globalCompositeOperation="lighter";b.fillRect(0,hy-D*.14,W,D*.28);
+ for(let i=0;i<34;i++){const x=rnd(i+3)*W,y=m(rnd(i+41)*H-t*H*(.03+rnd(i)*.07),H),a=.5+.5*Math.sin(t*3+i),s=H*.0026*(1+rnd(i+5)*2);
+  b.fillStyle=`rgba(255,225,245,${a*.8})`;b.beginPath();b.moveTo(x,y-s*2.6);b.quadraticCurveTo(x,y,x+s*2.6,y);b.quadraticCurveTo(x,y,x,y+s*2.6);b.quadraticCurveTo(x,y,x-s*2.6,y);b.quadraticCurveTo(x,y,x,y-s*2.6);b.fill()}
+ b.globalCompositeOperation="source-over";
+}
 CUSTOM["voxrush"]={light:false,
- html:(p,pg,i)=>`<div class="vr">
- <header class="phero vr-hero"><div class="bgi"><img src="img/vr/hero.webp" srcset="img/vr/hero-1500.webp 1500w, img/vr/hero.webp 3000w" sizes="100vw" alt="Alina Vox in the VOX RUSH splash screens for Miami, Paris, Dubai, Rome and Monaco"></div>
-  <div class="wrap in"><p class="kicker">Project ${num(i)} · ${esc(p.c.join(" · "))}</p><h2 id="mt" style="margin:0"><img class="vr-logo" src="img/vr/logo.webp" alt="VOX RUSH"></h2><p class="vr-tag">Run the world in style</p>
-   <p class="ov">A 3D endless-runner for mobile. Alina Vox races through the world's most stylish cities, collects her signature items and spends them on fashion, pets and her own spa island.</p>
-   <div class="pmeta"><span><b>Role</b>Concept, strategy, art direction</span><span><b>Platform</b>Android · Web</span><span><b>Built with</b>Claude + GPT + Meshy</span><span><b>Designer</b>Tal Yankovitz</span></div></div></header>
+ html:(p,pg,i)=>{const X="img/vr/x/",fl=(n,s)=>`<img class="vr-fl" src="${X}${n}.webp" alt="" aria-hidden="true" style="${s}" loading="lazy">`,
+ tape=(a,cls)=>`<div class="vr-tape ${cls}" aria-hidden="true"><div>${Array(4).fill(a.map(x=>`<span>${x}</span><i>★</i>`).join("")).join("")}</div></div>`,
+ FL=[[fl("jacket","left:-4%;top:4%;width:120px;--r:-14deg")+fl("heels","right:-2%;top:44%;width:105px;--r:12deg;animation-delay:-1.5s")+fl("cap","left:2%;bottom:2%;width:110px;--r:10deg;animation-delay:-3s")],[fl("heart","left:2%;top:8%;width:80px;--r:-12deg")+fl("star","right:4%;bottom:10%;width:90px;--r:14deg;animation-delay:-2s")],[fl("chi","left:-4%;bottom:0;width:150px;--r:-4deg")+fl("cat","right:-4%;top:14%;width:140px;--r:7deg;animation-delay:-2.4s")],[fl("chest","left:-2%;bottom:-3%;width:150px;--r:-6deg")+fl("star","right:0;top:0;width:90px;--r:18deg;animation-delay:-1s")]];
+ return `<div class="vr">
+ <header class="vrx">
+  <div class="vrx-sky"><img src="${X}sky.webp" alt=""></div>
+  <img class="vrx-isl a" src="${X}isl-paris.webp" alt=""><img class="vrx-isl b" src="${X}isl-dubai.webp" alt=""><img class="vrx-isl c" src="${X}isl-miami.webp" alt="">
+  <canvas class="vrx-back" aria-hidden="true"></canvas>
+  <div class="vrx-burst"></div>
+  <div class="vrx-runner"><div><img src="${X}run.webp" alt="Alina Vox running in a pink leather jacket"></div></div>
+  <canvas class="vrx-front" aria-hidden="true"></canvas>
+  <div class="vrx-hud" aria-hidden="true"><span><img src="${X}coin.webp" alt=""><b data-coins>0</b></span><span><img src="${X}heart.webp" alt=""><b>×3</b></span></div>
+  <div class="vrx-copy"><h2 id="mt" style="margin:0"><img class="vrx-logo" src="${X}logo.webp" alt="VOX RUSH"></h2><p class="vrx-tag">Run the world in style</p></div>
+ </header>
+ <div class="vr-tapes">${tape(["Miami","Paris","Dubai","Tokyo","Rio","Rome","Monaco"],"a")}${tape(["Run","Jump","Slide","Collect","Dress up","Repeat"],"b")}</div>
+ <div class="vr-intro"><div class="wrap"><p class="kicker">Project ${num(i)} · ${esc(p.c.join(" · "))}</p><p class="ov">A 3D endless-runner for mobile. Alina Vox races through the world's most stylish cities, collects her signature items and spends them on fashion, pets and her own spa island.</p>
+   <div class="pmeta"><span><b>Role</b>Concept, strategy, art direction</span><span><b>Platform</b>Android · Web</span><span><b>Built with</b>Claude + GPT + Meshy</span><span><b>Designer</b>Tal Yankovitz</span></div></div></div>
 
  <section class="vr-sec"><div class="wrap vr-2">
   <div class="rv2"><span class="vr-k">01 · About the project</span><h3 class="vr-h">A runner <em>with a wardrobe.</em></h3>
    <p class="vr-p">Endless runners are all about speed. I wanted one that also feels like fashion and travel: every road is a famous city, every pickup is part of Alina's look, and every coin goes back into style.</p>
    <p class="vr-p">You swipe between three lanes, jump, slide and hop on rides like a Vespa, a jet ski or roller skates. Between runs there is a wardrobe, a pet shop, a card album, a daily gift and a spa island to build.</p>
-   <div class="vr-stats">${[["7","Cities"],["2","Bonus roads"],["55","Outfit pieces"],["5","Pets"],["42","Cards"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
-  <div class="vr-ph rv2"><img src="img/vr/s/home.webp" alt="VOX RUSH home screen with the logo and a Play button" loading="lazy"></div>
+   <div class="vr-stats">${[[7,"Cities"],[2,"Bonus roads"],[55,"Outfit pieces"],[5,"Pets"],[42,"Cards"]].map(s=>`<div><b data-n="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
+  <div class="vr-stage rv2">${fl("isl-rome","right:-6%;top:-6%;width:170px;--r:0deg")}${fl("isl-tokyo","left:-6%;bottom:2%;width:170px;--r:0deg;animation-delay:-2s")}<div class="vr-ph"><img src="img/vr/s/home.webp" alt="VOX RUSH home screen with the logo and a Play button" loading="lazy"></div></div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap">
   <span class="vr-k">02 · What I did</span><h3 class="vr-h">From a character <em>to a playable game.</em></h3>
   <p class="vr-p">I led the project end to end, as a one-person studio with AI tools.</p>
-  <div class="vr-did">${VR_DID.map((d,k)=>`<article class="rv2"><i>0${k+1}</i><h4>${d[0]}</h4><p>${d[1]}</p>${d[2]?`<div class="vr-tools">${d[2].map(t=>`<span>${t}</span>`).join("")}</div>`:""}</article>`).join("")}</div>
+  <div class="vr-did">${VR_DID.map((d,k)=>`<article class="rv2"><i>Level ${k+1}</i><h4>${d[0]}</h4><p>${d[1]}</p>${d[2]?`<div class="vr-tools">${d[2].map(t=>`<span>${t}</span>`).join("")}</div>`:""}</article>`).join("")}</div>
+ </div></section>
+
+ <section class="vr-sec vr-play"><div class="wrap">
+  <span class="vr-k">03 · Gameplay</span><h3 class="vr-h">Every road <em>is a city.</em></h3>
+  <p class="vr-p">Each stage has its own streets, traffic, obstacles, music and ride. These clips are recorded from the game itself.</p>
+  <div class="vr-run">${VR_RUN.map(r=>`<figure class="rv2"><div class="vr-ph"><video muted loop playsinline preload="none" poster="img/vr/s/${r[0]}.webp" src="img/vr/v/${r[0]}.mp4" aria-label="VOX RUSH gameplay in ${r[1]}"></video></div><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join("")}</div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap">
-  <span class="vr-k">03 · Gameplay</span><h3 class="vr-h">Every road <em>is a city.</em></h3>
-  <p class="vr-p">Each stage has its own streets, traffic, obstacles, music and ride. The world map opens the next city when you reach the finish line.</p>
-  <div class="vr-run">${VR_RUN.map(r=>`<figure class="rv2"><div class="vr-ph"><img src="img/vr/s/${r[0]}.webp" alt="VOX RUSH gameplay in ${r[1]}" loading="lazy"></div><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join("")}</div>
+  <span class="vr-k">Rides</span><h3 class="vr-h">Pick your <em>ride.</em></h3>
+  <div class="vr-rides">${[["jet","Jet ski","Splash through Monaco harbour","Monaco","#16c6ff","#5b2bd9"],["skate","Roller skates","Neon wheels on the 80s bonus road","Retro","#ff3fae","#43107a"],["board","Hover board","Glide along the Dubai marina","Dubai","#ffb02e","#e0247f"]].map(r=>`<figure class="vr-ride rv2" style="--a:${r[4]};--z:${r[5]}"><div class="bg"><span aria-hidden="true">${r[3]}</span></div><img src="${X}${r[0]}.webp" alt="Alina Vox on the ${r[1].toLowerCase()}" loading="lazy"><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join("")}</div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap"><span class="vr-k">04 · Beyond the run</span><h3 class="vr-h">Reasons <em>to come back.</em></h3>
   <div class="vr-feat">${VR_FEAT.map((f,k)=>`<div class="vr-2${k%2?" flip":""}"><div class="rv2"><span class="vr-k">${f.k}</span><h3 class="vr-h" style="font-size:clamp(28px,3.4vw,48px)">${f.h}</h3><p class="vr-p">${f.p}</p><ul class="vr-list">${f.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-   <div class="${f.img.length>1?"vr-duo":""} rv2" style="display:flex;justify-content:center">${f.img.map(m=>`<div class="vr-ph"><img src="img/vr/s/${m[0]}.webp" alt="${m[1]}" loading="lazy"></div>`).join("")}</div></div>`).join("")}</div>
+   <div class="vr-stage rv2${f.img.length>1?" vr-duo":""}">${f.img.map(m=>`<div class="vr-ph"><img src="img/vr/s/${m[0]}.webp" alt="${m[1]}" loading="lazy"></div>`).join("")}${FL[k]}</div></div>`).join("")}</div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap">
   <span class="vr-k">05 · Splash screens</span><h3 class="vr-h">One heroine, <em>ten postcards.</em></h3>
-  <p class="vr-p">Every city opens with its own splash screen, painted in one style: the same Alina, a local ride and the city's landmark at golden hour.</p>
-  <div class="vr-spl">${VR_SPL.map(s=>`<figure class="rv2"><div class="im"><img src="img/vr/sp/${s[0]}.webp" alt="VOX RUSH splash screen: ${s[1]}" loading="lazy"></div><figcaption><b>${s[1]}</b><span>${s[2]}</span></figcaption></figure>`).join("")}</div>
- </div></section>
+  <p class="vr-p">Every city opens with its own splash screen, painted in one style: the same Alina, a local ride and the city's landmark at golden hour.</p></div>
+  <div class="vr-rows">${[VR_SPL.slice(0,5),VR_SPL.slice(5)].map((row,k)=>`<div class="vr-row${k?" r":""}"><div>${row.concat(row,row,row).map((s,n)=>`<figure${n>=5?' aria-hidden="true"':""}><img src="img/vr/sp/${s[0]}.webp" alt="${n<5?"VOX RUSH splash screen: "+s[1]:""}"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div></div>`).join("")}</div>
+ </section>
 
  <section class="vr-sec"><div class="wrap vr-2">
   <div class="rv2"><span class="vr-k">06 · App icon</span><h3 class="vr-h">Recognisable <em>at 48 pixels.</em></h3>
@@ -4505,9 +4621,26 @@ CUSTOM["voxrush"]={light:false,
   <div class="vr-icon rv2"><figure><img src="img/vr/icon.webp" width="200" height="200" alt="VOX RUSH app icon"><figcaption>Store · 512 px</figcaption></figure><figure><img src="img/vr/icon.webp" width="96" height="96" alt="" aria-hidden="true"><figcaption>Home screen</figcaption></figure><figure><img src="img/vr/icon.webp" width="48" height="48" alt="" aria-hidden="true"><figcaption>48 px</figcaption></figure></div>
  </div></section>
 
- <section class="vr-end"><img src="img/vr/logo.webp" alt="VOX RUSH logo" loading="lazy"><span>Coming soon to Google Play</span></section>
- </div>`,
- init:root=>()=>{}};
+ <section class="vr-end"><img class="go" src="${X}go.webp" alt="Go!" loading="lazy"><img src="${X}logo.webp" alt="VOX RUSH logo" loading="lazy"><span>Coming soon to Google Play</span></section>
+ </div>`},
+ init:root=>{
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,el=root.querySelector(".vrx"),back=el.querySelector(".vrx-back"),front=el.querySelector(".vrx-front"),run=el.querySelector(".vrx-runner"),cnt=el.querySelector("[data-coins]");
+  const coin=new Image();coin.src="img/vr/x/coin.webp";
+  let W=0,H=0,D=1,raf=0,seen=true,mx=0,my=0,sx=0,sy=0,t0=performance.now(),done=false;
+  const size=()=>{const r=el.getBoundingClientRect();W=el.clientWidth;H=el.clientHeight;D=Math.min(1.5,devicePixelRatio||1);for(const c of [back,front]){c.width=W*D;c.height=H*D;c.getContext("2d").setTransform(D,0,0,D,0,0)}};
+  const draw=t=>{const narrow=W<760,vx=W*(narrow?.5:.66)+sx*W*.03,hy=H*(narrow?.4:.56);vrScene(back,front,coin,{W,H,hy,vx,t})};
+  const tick=now=>{raf=0;if(done)return;const t=(now-t0)/1000;if(el.clientWidth!==W||el.clientHeight!==H)size();
+   sx+=(mx-sx)*.06;sy+=(my-sy)*.06;el.style.setProperty("--mx",sx.toFixed(3));el.style.setProperty("--my",sy.toFixed(3));
+   run.style.transform=`translate(${(sx*22).toFixed(1)}px,${(-Math.abs(Math.sin(t*7))*11).toFixed(1)}px) rotate(${(Math.sin(t*7)*.7+sx*1.6).toFixed(2)}deg)`;
+   cnt.textContent=(4850+Math.floor(t*9)*10).toLocaleString("en-US");draw(t);if(seen)raf=requestAnimationFrame(tick)};
+  const go=()=>{if(!raf&&!done&&!calm)raf=requestAnimationFrame(tick)};
+  size();if(calm){coin.onload=()=>draw(2);draw(2)}else go();
+  const move=e=>{const r=el.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5};el.addEventListener("pointermove",move);
+  const ro=new ResizeObserver(()=>{size();if(calm)draw(2)});ro.observe(el);
+  const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)go()});io.observe(el);
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!calm){const q=v.play();q&&q.catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25});root.querySelectorAll("video").forEach(v=>{v.muted=true;vio.observe(v)});
+  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);if(calm)return;const b=e.target,n=+b.dataset.n,s=performance.now();const up=now=>{const k=Math.min(1,(now-s)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1&&!done)requestAnimationFrame(up)};requestAnimationFrame(up)}),{threshold:.6});root.querySelectorAll("[data-n]").forEach(b=>nio.observe(b));
+  return()=>{done=true;cancelAnimationFrame(raf);el.removeEventListener("pointermove",move);ro.disconnect();io.disconnect();vio.disconnect();nio.disconnect();root.querySelectorAll("video").forEach(v=>v.pause())}}};
 
 function openP(i,fromHash){mi=i;const p=P[i],pg=PAGES[p.id]||{o:"",s:[]};if($("#modal").hidden)lastFocus=document.activeElement;
  const o=vis(),k=o.indexOf(i),nx=P[o[((k<0?0:k)+1)%o.length]];
