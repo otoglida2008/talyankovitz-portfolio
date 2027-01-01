@@ -2654,37 +2654,9 @@ html.brush input,html.brush textarea{cursor:text!important}
 .vr-end{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-block:clamp(60px,8vw,110px) 20px}
 .vr-end img{width:min(300px,70vw);height:auto;filter:drop-shadow(0 12px 30px rgba(255,63,174,.5))}
 .vr-end span{font:700 13px var(--grot);letter-spacing:.2em;text-transform:uppercase;color:var(--vm)}
-.vr{overflow-x:clip}
-.vrx{position:relative;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;max-height:1200px;overflow:hidden;isolation:isolate;background:#12081f;--mx:0;--my:0;--hy:56%;--vx:66%}
-.vrx canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.vrx-sky{position:absolute;left:0;right:0;top:0;height:var(--hy);overflow:hidden}
-.vrx-sky img{max-width:none;position:absolute;left:-3%;bottom:0;width:106%;height:130%;object-fit:cover;object-position:50% 100%;transform:translate(calc(var(--mx)*-18px),23%)}
-.vrx-isl{position:absolute;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(40,0,70,.55));animation:vrfloat 6s ease-in-out infinite;translate:calc(var(--mx)*-40px) calc(var(--my)*-20px)}
-.vrx-isl.a{left:40%;top:30%;width:clamp(120px,15vw,280px)}
-.vrx-isl.b{right:1%;top:24%;width:clamp(130px,17vw,310px);animation-delay:-2s}
-.vrx-isl.c{left:-3%;top:38%;width:clamp(110px,14vw,270px);animation-delay:-4s}
-.vrx-burst{position:absolute;left:var(--vx);top:38%;width:min(90vw,1000px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,225,245,.65),rgba(255,63,174,.3) 30%,transparent 65%);animation:vrpulse 2.4s ease-in-out infinite;pointer-events:none}
-.vrx-runner{position:absolute;left:var(--vx);bottom:-1%;height:93%;translate:-46% 0;pointer-events:none}
-.vrx-runner>div{height:100%;animation:vrdash .9s cubic-bezier(.16,1,.3,1) both}
-.vrx-runner img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 0 20px rgba(255,120,210,.6)) drop-shadow(0 24px 40px rgba(20,0,40,.6))}
-.vrx-copy{position:absolute;left:clamp(16px,4vw,72px);top:50%;translate:calc(var(--mx)*-14px) -50%;width:min(44vw,640px);display:flex;flex-direction:column;align-items:flex-start}
-.vrx-logo{display:block;width:100%;height:auto;rotate:-4deg;filter:drop-shadow(0 24px 34px rgba(20,0,40,.7));animation:vrslam .8s cubic-bezier(.2,1.5,.4,1) .15s both}
-.vrx-tag{margin:14px 0 0 6%;padding:.55em 1.1em;background:#ffc93c;color:#2a0845;font:900 italic clamp(14px,1.9vw,28px)/1.1 var(--display);text-transform:uppercase;transform:rotate(-4deg) skewX(-8deg);box-shadow:7px 7px 0 #ff2f9d;animation:vrslide .7s cubic-bezier(.16,1,.3,1) .6s both}
-.vrx-hud{position:absolute;right:clamp(14px,3vw,48px);top:84px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.vrx-hud span{display:flex;align-items:center;gap:9px;padding:6px 16px 6px 8px;border-radius:99px;background:rgba(30,6,50,.78);border:2px solid #ff5fb8;font:900 italic 20px var(--display);color:#fff;font-variant-numeric:tabular-nums}
-.vrx-hud img{width:28px;height:28px;object-fit:contain}
-@media(max-width:760px){.vrx{--hy:40%;--vx:50%;height:calc(100svh - 62px);min-height:580px;max-height:980px}
- .vrx-sky img{transform:translate(0,20%);width:190%;left:-45%}
- .vrx-runner{height:67%;bottom:23%;translate:-48% 0}
- .vrx-copy{left:0;right:0;top:auto;bottom:2%;width:auto;translate:0 0;align-items:center}
- .vrx-logo{width:min(76vw,380px,40svh)}.vrx-tag{margin:2px 0 0}
- .vrx-isl.a{left:62%;top:21%}.vrx-isl.b{right:-6%;top:32%}.vrx-isl.c{top:25%}}
 @keyframes vrfloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(var(--r,0deg))}}
-@keyframes vrpulse{50%{opacity:.6;scale:1.08}}
-@keyframes vrdash{from{transform:translateY(16%) scale(.7);opacity:0;filter:blur(12px)}}
-@keyframes vrslam{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
-@keyframes vrslide{from{translate:-120% 0;opacity:0}}
 @keyframes vrmarq{to{transform:translateX(-50%)}}
+.vr{overflow-x:clip}
 .vr-tapes{position:relative;height:clamp(110px,12vw,170px);overflow:hidden;z-index:2}
 .vr-tape{position:absolute;left:-5%;width:110%;top:50%;overflow:hidden;white-space:nowrap;padding:.5em 0;font:900 italic clamp(18px,2.6vw,36px)/1 var(--display);text-transform:uppercase;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
 .vr-tape.a{background:linear-gradient(90deg,#ff2f9d,#ff5fb8);color:#fff;transform:translateY(-50%) rotate(-2.6deg);z-index:1}
@@ -2698,36 +2670,56 @@ html.brush input,html.brush textarea{cursor:text!important}
 .vr-stage>.vr-ph{rotate:3deg;transition:rotate .5s,scale .5s}
 .flip .vr-stage>.vr-ph{rotate:-3deg}
 .vr-stage>.vr-ph:hover{rotate:0deg;scale:1.03}
-.vr-fl{position:absolute;z-index:2;height:auto;pointer-events:none;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));animation:vrfloat 5s ease-in-out infinite;transform:rotate(var(--r,0deg))}
 .vr-play{background:linear-gradient(180deg,rgba(255,63,174,.14),transparent 40%),repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.025) 60px 62px)}
-.vr-play .vr-run{padding-block:24px 14px}
-.vr-play figure{transition:translate .4s,rotate .4s}
-.vr-play figure:nth-child(odd){rotate:-2.5deg}.vr-play figure:nth-child(even){rotate:2.5deg;translate:0 22px}
-.vr-play figure:hover{rotate:0deg;translate:0 -8px}
 .vr-ph video{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;background:#1c0733}
-.vr-rides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:70px}
-@media(max-width:760px){.vr-rides{grid-template-columns:minmax(0,1fr);gap:64px;max-width:420px;margin-inline:auto;margin-top:64px}}
-.vr-ride{position:relative;margin:0;aspect-ratio:4/5}
-.vr-ride .bg{position:absolute;inset:8% 0 0;border-radius:28px;overflow:hidden;background:linear-gradient(165deg,var(--a),var(--z));transform:skewY(-4deg);box-shadow:0 40px 60px -36px var(--a)}
-.vr-ride .bg:before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.12) 0 6deg,transparent 6deg 18deg);animation:vrspin 40s linear infinite}
-.vr-ride .bg span{position:absolute;left:50%;top:6%;translate:-50% 0;font:900 italic clamp(40px,5.4vw,92px)/1 var(--display);text-transform:uppercase;color:rgba(255,255,255,.28);white-space:nowrap}
-.vr-ride img{position:absolute;left:50%;bottom:13%;translate:-50% 0;height:92%;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 26px rgba(20,0,40,.55));transition:scale .45s cubic-bezier(.2,1.4,.4,1),rotate .45s}
-.vr-ride:hover img{scale:1.09;rotate:-3deg}
-.vr-ride figcaption{position:absolute;left:18px;right:18px;bottom:3%;padding:12px 16px;border-radius:16px;background:rgba(24,5,42,.86);display:flex;flex-direction:column;gap:2px}
-.vr-ride figcaption b{font:900 italic 20px var(--display);text-transform:uppercase}.vr-ride figcaption span{font-size:13px;color:#e3d7f0}
-@keyframes vrspin{to{transform:rotate(1turn)}}
-.vr-rows{display:flex;flex-direction:column;gap:22px;margin-top:44px;overflow:hidden;padding-block:26px;rotate:-2deg;width:104%;margin-left:-2%}
-.vr-row>div{display:flex;width:max-content;animation:vrmarq 45s linear infinite}
-.vr-row.r>div{animation-direction:reverse}
-.vr-row figure{position:relative;margin:0 18px 0 0;width:clamp(150px,17vw,260px);aspect-ratio:2/3;border-radius:20px;overflow:hidden;border:2px solid rgba(255,255,255,.18);flex:none}
-.vr-row img{display:block;width:100%;height:100%;object-fit:cover}
-.vr-row figcaption{position:absolute;left:10px;bottom:10px;padding:5px 11px;background:#ffc93c;color:#2a0845;font:900 italic 13px var(--display);text-transform:uppercase;transform:skewX(-8deg)}
-.vr-row:hover>div,.vr-tape:hover>div{animation-play-state:paused}
 .vr .vr-did article{transform:skewY(-1.5deg);border-width:2px}
 .vr .vr-did article:hover{transform:skewY(0) translateY(-8px) scale(1.03);box-shadow:0 30px 50px -26px #ff3fae}
 .vr .vr-did i{display:inline-block;padding:4px 12px;background:#ffc93c;color:#2a0845;transform:skewX(-10deg)}
-.vr .vr-end .go{width:min(200px,44vw);animation:vrpulse 1s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.vr *,.vr *:before{animation:none!important}.vr-row,.vr-tape{overflow-x:auto}}
+.vrx{position:relative;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:480px;max-height:1200px;overflow:hidden;isolation:isolate;background:#12081f}
+.vrx-reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vrx-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,3,20,.98),rgba(10,3,20,.78) 14%,transparent 36%,transparent 64%,rgba(10,3,20,.78) 86%,rgba(10,3,20,.98)),linear-gradient(180deg,rgba(10,3,20,.55),transparent 32%,transparent 82%,#12081f)}
+.vrx-title{position:absolute;left:0;right:0;top:4%;margin:0;display:flex;justify-content:center;pointer-events:none}
+.vrx-logo{display:block;width:clamp(190px,21vw,320px);max-height:32svh;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(10,3,20,.75));animation:vrslam .8s cubic-bezier(.2,1.5,.4,1) .15s both}
+@media(max-width:760px){.vrx-logo{width:min(58vw,270px)}.vrx-vig{background:linear-gradient(90deg,rgba(10,3,20,.7),transparent 20%,transparent 80%,rgba(10,3,20,.7)),linear-gradient(180deg,rgba(10,3,20,.55),transparent 30%,transparent 82%,#12081f)}}
+@keyframes vrslam{from{transform:scale(1.8);opacity:0}}
+.vr .vr-ph{border-radius:30px;padding:8px}
+.vr .vr-ph img,.vr .vr-ph video{border-radius:22px}
+.vr-stage{flex-wrap:wrap}
+.vr-shelf{flex-basis:100%;display:flex;justify-content:center;align-items:center;gap:clamp(18px,3vw,36px);padding-top:18px}
+.vr-shelf img{width:clamp(56px,7vw,96px);height:clamp(56px,7vw,96px);object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));animation:vrfloat 5s ease-in-out infinite}
+.vr-car{--w:clamp(210px,23vw,310px);margin-top:36px;outline-offset:6px;touch-action:pan-y;user-select:none}
+.vr-car-stage{position:relative;height:calc(var(--w) * 2.15 + 20px)}
+.vr-car figure{position:absolute;left:50%;top:10px;width:var(--w);margin:0;translate:-50% 0;transition:transform .6s var(--ease),opacity .5s;cursor:pointer}
+.vr-car .vr-ph{width:100%}
+.vr-car figure[data-pos="0"]{transform:none;z-index:3}
+.vr-car figure[data-pos="1"]{transform:translateX(112%) scale(.82);opacity:.55;z-index:2}
+.vr-car figure[data-pos="-1"]{transform:translateX(-112%) scale(.82);opacity:.55;z-index:2}
+.vr-car figure[data-pos="x"]{transform:scale(.7);opacity:0;pointer-events:none}
+@media(max-width:860px){.vr-car{--w:min(64vw,280px)}.vr-car figure[data-pos="1"],.vr-car figure[data-pos="-1"]{opacity:0;pointer-events:none}}
+.vr-car-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.vr-car-bar>button{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid #ff5fb8;background:rgba(255,63,174,.14);color:#fff;font-size:20px;cursor:pointer}
+.vr-car-bar>button:hover{background:#ff3fae}
+.vr-car-cap{min-width:0;width:260px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.vr-car-cap b{font:900 italic 20px var(--display);text-transform:uppercase}.vr-car-cap span{font-size:13px;color:var(--vm)}
+.vr-car-dots{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.vr-car-dots button{width:28px;height:28px;border:0;background:radial-gradient(circle,rgba(255,255,255,.3) 5px,transparent 6px);cursor:pointer;padding:0}
+.vr-car-dots button[aria-current="true"]{background:radial-gradient(circle,#ffc93c 6px,transparent 7px)}
+.vr-rides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:44px}
+@media(max-width:760px){.vr-rides{grid-template-columns:minmax(0,1fr);gap:34px;max-width:380px;margin-inline:auto}}
+.vr-ride{margin:0}
+.vr-ride img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -34px #ff3fae}
+.vr-ride figcaption{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.vr-ride figcaption b{font:900 italic 20px var(--display);text-transform:uppercase}.vr-ride figcaption span{font-size:13px;color:var(--vm)}
+.vr-gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+@media(max-width:1000px){.vr-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.vr-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.vr-gal figure{margin:0}
+.vr-gal .im{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;isolation:isolate}
+.vr-gal .im:before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(14px) brightness(.6);z-index:-1}
+.vr-gal img{display:block;width:100%;height:100%;object-fit:contain}
+.vr-gal figcaption{margin-top:10px;padding:0 4px;font:900 italic 14px var(--display);text-transform:uppercase}
+.vr-icon img{width:min(340px,72vw);height:auto;aspect-ratio:1}
+@media(prefers-reduced-motion:reduce){.vr *,.vr *:before{animation:none!important}.vr-car figure{transition:none}.vr-tape{overflow-x:auto}}
 .cl{--cb:#fbf7ef;--ci:#24160d;--cbr:#58240e;--cm:#7a6b5e;--cg:linear-gradient(100deg,#e0b455,#b8672f);--cs:"Cormorant Garamond",Georgia,serif;--cr:"Rubik","Manrope",system-ui,sans-serif;background:var(--cb);color:var(--ci);font-family:var(--cr)}
 .cl .cl-hero{color:#fff}
 .cl .cl-hero:after{background:linear-gradient(0deg,rgba(20,12,6,.92) 4%,rgba(20,12,6,.55) 42%,rgba(20,12,6,.05)),linear-gradient(90deg,rgba(20,12,6,.85),rgba(20,12,6,.2) 55%,transparent 75%)}
@@ -4531,49 +4523,17 @@ const VR_FEAT=[
  {k:"Pets",h:"A best friend <em>on every road.</em>",p:"A pet runs beside Alina and brings back prizes from the other lanes. Each one has its own speed and fetch level, so choosing a pet is also choosing a play style.",l:["Kitten, Chihuahua, Paris Poodle, Tiger Cub and Jaguar","Bought with coins, upgraded by playing","Drawn in the same glossy style as the rest of the game"],img:[["pets","Pet shop screen"]]},
  {k:"Card album",h:"Collect <em>the whole world.</em>",p:"Cards turn up on the road and at the finish line. Each city has its own page of six, from common to five-star rare. Duplicates can be traded for coins, and a full page opens a treasure chest.",l:["42 cards across seven cities","Rarity in stars, with traded copies worth coins","A scrapbook look for every city"],img:[["cards","Miami album page"],["cards2","Paris album page, in progress"]]}];
 const VR_SPL=[["home","Home","Key art"],["start","Miami","Stage 1"],["paris","Paris","Stage 2"],["dubai","Dubai","Stage 3"],["tokyo","Tokyo","Stage 4"],["rio","Rio","Stage 5"],["rome","Rome","Stage 6"],["monaco","Monaco","Stage 7"],["xmas","Christmas Road","Bonus road"],["retro","Back to the 80s","Bonus road"]];
-/* VOX RUSH animated road (hero) */
-function vrScene(back,front,coin,o){
- const b=back.getContext("2d"),f=front.getContext("2d"),{W,H,hy,vx,t}=o,D=H-hy,wb=Math.max(W*.42,D*1.15);
- b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
- const X=(l,z)=>vx+l*wb/z,Y=z=>hy+D/z,poly=(c,p,s)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle=s;c.fill()};
- let g=b.createLinearGradient(0,hy,0,H);g.addColorStop(0,"#7a1d8f");g.addColorStop(.18,"#350d60");g.addColorStop(1,"#12081f");b.fillStyle=g;b.fillRect(0,hy,W,D);
- g=b.createLinearGradient(0,hy,0,H);g.addColorStop(0,"#ff5fb8");g.addColorStop(.12,"#6b1a80");g.addColorStop(1,"#1c0733");
- poly(b,[[X(-1,40),Y(40)],[X(1,40),Y(40)],[X(1,1),H],[X(-1,1),H]],g);
- b.globalCompositeOperation="lighter";
- const m=(a,n)=>((a%n)+n)%n;
- for(let k=0;k<14;k++){const z=m(k-t*5,14)*.9+.9,y=Y(z),a=Math.min(1,1.4/z);b.strokeStyle=`rgba(255,63,174,${a*.55})`;b.lineWidth=Math.max(1,D*.008/z);
-  b.beginPath();b.moveTo(0,y);b.lineTo(X(-1.08,z),y);b.moveTo(X(1.08,z),y);b.lineTo(W,y);b.stroke()}
- for(let l=-5;l<=5;l++){if(Math.abs(l)<2)continue;b.strokeStyle="rgba(140,61,255,.45)";b.lineWidth=D*.004;b.beginPath();b.moveTo(X(l*.7,40),Y(40));b.lineTo(X(l*.7,1),H);b.stroke()}
- for(const s of [-1/3,1/3])for(let k=0;k<12;k++){const z=m(k-t*6,12)+.85,z2=z+.42,w=.014;poly(b,[[X(s-w,z2),Y(z2)],[X(s+w,z2),Y(z2)],[X(s+w,z),Y(z)],[X(s-w,z),Y(z)]],`rgba(255,240,255,${Math.min(.9,1.6/z)})`)}
- for(const [s,c] of [[-1,"53,224,255"],[1,"255,63,174"]])for(const [w,a] of [[.09,.1],[.045,.28],[.014,1]])poly(b,[[X(s,40),Y(40)],[X(s+w,1),H],[X(s-w,1),H]],`rgba(${c},${a})`);
- const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
- const R=Math.hypot(W,H)*.75;
- for(let i=0;i<70;i++){const an=rnd(i)*Math.PI*2,p=m(rnd(i+99)+t*(.5+rnd(i+7)*.6),1),r=R*(.08+p*p),len=r*(.08+.16*p);
-  const c=Math.cos(an),s=Math.sin(an);b.strokeStyle=`rgba(${i%3?"255,170,225":"120,230,255"},${p*.55})`;b.lineWidth=H*.0012*(1+p*2.4);b.beginPath();b.moveTo(vx+c*r,hy+s*r);b.lineTo(vx+c*(r+len),hy+s*(r+len));b.stroke()}
- b.globalCompositeOperation="source-over";
- if(coin&&coin.complete&&coin.naturalWidth){
-  const put=(c,x,y,s,ph)=>{const sx=Math.max(.14,Math.abs(Math.cos(t*4+ph)));c.drawImage(coin,x-s*sx/2,y-s/2,s*sx,s)};
-  const list=[];for(let i=0;i<18;i++){const l=(i%2?1:-1)*(i%4<2?.66:.86),z=m(i*.83-t*3.2,15)+.9;list.push([z,l,i])}
-  list.sort((a,c)=>c[0]-a[0]).forEach(([z,l,i])=>{const s=H*.15/z,c=z<1.5?f:b;c.globalAlpha=Math.min(1,(15.9-z)/3);put(c,X(l,z),Y(z)-s*.9,s,i*.7);c.globalAlpha=1})}
- g=b.createLinearGradient(0,hy-D*.14,0,hy+D*.14);g.addColorStop(0,"rgba(255,90,190,0)");g.addColorStop(.5,"rgba(255,150,220,.75)");g.addColorStop(1,"rgba(255,90,190,0)");b.fillStyle=g;b.globalCompositeOperation="lighter";b.fillRect(0,hy-D*.14,W,D*.28);
- for(let i=0;i<34;i++){const x=rnd(i+3)*W,y=m(rnd(i+41)*H-t*H*(.03+rnd(i)*.07),H),a=.5+.5*Math.sin(t*3+i),s=H*.0026*(1+rnd(i+5)*2);
-  b.fillStyle=`rgba(255,225,245,${a*.8})`;b.beginPath();b.moveTo(x,y-s*2.6);b.quadraticCurveTo(x,y,x+s*2.6,y);b.quadraticCurveTo(x,y,x,y+s*2.6);b.quadraticCurveTo(x,y,x-s*2.6,y);b.quadraticCurveTo(x,y,x,y-s*2.6);b.fill()}
- b.globalCompositeOperation="source-over";
-}
+/* VOX RUSH case study */
 CUSTOM["voxrush"]={light:false,
- html:(p,pg,i)=>{const X="img/vr/x/",fl=(n,s)=>`<img class="vr-fl" src="${X}${n}.webp" alt="" aria-hidden="true" style="${s}" loading="lazy">`,
+ html:(p,pg,i)=>{const X="img/vr/x/",
  tape=(a,cls)=>`<div class="vr-tape ${cls}" aria-hidden="true"><div>${Array(4).fill(a.map(x=>`<span>${x}</span><i>★</i>`).join("")).join("")}</div></div>`,
- FL=[[fl("jacket","left:-4%;top:4%;width:120px;--r:-14deg")+fl("heels","right:-2%;top:44%;width:105px;--r:12deg;animation-delay:-1.5s")+fl("cap","left:2%;bottom:2%;width:110px;--r:10deg;animation-delay:-3s")],[fl("heart","left:2%;top:8%;width:80px;--r:-12deg")+fl("star","right:4%;bottom:10%;width:90px;--r:14deg;animation-delay:-2s")],[fl("chi","left:-4%;bottom:0;width:150px;--r:-4deg")+fl("cat","right:-4%;top:14%;width:140px;--r:7deg;animation-delay:-2.4s")],[fl("chest","left:-2%;bottom:-3%;width:150px;--r:-6deg")+fl("star","right:0;top:0;width:90px;--r:18deg;animation-delay:-1s")]];
+ shelf=a=>`<div class="vr-shelf" aria-hidden="true">${a.map((n,k)=>`<img src="${X}${n}.webp" alt="" style="animation-delay:-${k*1.3}s" loading="lazy">`).join("")}</div>`,
+ SH=[["jacket","heels","cap"],["heart","star","heart"],["chi","cat"],["star","chest","star"]];
  return `<div class="vr">
  <header class="vrx">
-  <div class="vrx-sky"><img src="${X}sky.webp" alt=""></div>
-  <img class="vrx-isl a" src="${X}isl-paris.webp" alt=""><img class="vrx-isl b" src="${X}isl-dubai.webp" alt=""><img class="vrx-isl c" src="${X}isl-miami.webp" alt="">
-  <canvas class="vrx-back" aria-hidden="true"></canvas>
-  <div class="vrx-burst"></div>
-  <div class="vrx-runner"><div><img src="${X}run.webp" alt="Alina Vox running in a pink leather jacket"></div></div>
-  <canvas class="vrx-front" aria-hidden="true"></canvas>
-  <div class="vrx-hud" aria-hidden="true"><span><img src="${X}coin.webp" alt=""><b data-coins>0</b></span><span><img src="${X}heart.webp" alt=""><b>×3</b></span></div>
-  <div class="vrx-copy"><h2 id="mt" style="margin:0"><img class="vrx-logo" src="${X}logo.webp" alt="VOX RUSH"></h2><p class="vrx-tag">Run the world in style</p></div>
+  <video class="vrx-reel" muted loop playsinline autoplay preload="auto" aria-label="Showreel of VOX RUSH gameplay"></video>
+  <div class="vrx-vig" aria-hidden="true"></div>
+  <h2 id="mt" class="vrx-title"><img class="vrx-logo" src="${X}logo.webp" alt="VOX RUSH"></h2>
  </header>
  <div class="vr-tapes">${tape(["Miami","Paris","Dubai","Tokyo","Rio","Rome","Monaco"],"a")}${tape(["Run","Jump","Slide","Collect","Dress up","Repeat"],"b")}</div>
  <div class="vr-intro"><div class="wrap"><p class="kicker">Project ${num(i)} · ${esc(p.c.join(" · "))}</p><p class="ov">A 3D endless-runner for mobile. Alina Vox races through the world's most stylish cities, collects her signature items and spends them on fashion, pets and her own spa island.</p>
@@ -4584,7 +4544,7 @@ CUSTOM["voxrush"]={light:false,
    <p class="vr-p">Endless runners are all about speed. I wanted one that also feels like fashion and travel: every road is a famous city, every pickup is part of Alina's look, and every coin goes back into style.</p>
    <p class="vr-p">You swipe between three lanes, jump, slide and hop on rides like a Vespa, a jet ski or roller skates. Between runs there is a wardrobe, a pet shop, a card album, a daily gift and a spa island to build.</p>
    <div class="vr-stats">${[[7,"Cities"],[2,"Bonus roads"],[55,"Outfit pieces"],[5,"Pets"],[42,"Cards"]].map(s=>`<div><b data-n="${s[0]}">${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div>
-  <div class="vr-stage rv2">${fl("isl-rome","right:-6%;top:-6%;width:170px;--r:0deg")}${fl("isl-tokyo","left:-6%;bottom:2%;width:170px;--r:0deg;animation-delay:-2s")}<div class="vr-ph"><img src="img/vr/s/home.webp" alt="VOX RUSH home screen with the logo and a Play button" loading="lazy"></div></div>
+  <div class="vr-stage rv2"><div class="vr-ph"><img src="img/vr/s/home.webp" alt="VOX RUSH home screen with the logo and a Play button" loading="lazy"></div></div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap">
@@ -4596,51 +4556,55 @@ CUSTOM["voxrush"]={light:false,
  <section class="vr-sec vr-play"><div class="wrap">
   <span class="vr-k">03 · Gameplay</span><h3 class="vr-h">Every road <em>is a city.</em></h3>
   <p class="vr-p">Each stage has its own streets, traffic, obstacles, music and ride. These clips are recorded from the game itself.</p>
-  <div class="vr-run">${VR_RUN.map(r=>`<figure class="rv2"><div class="vr-ph"><video muted loop playsinline preload="none" poster="img/vr/s/${r[0]}.webp" src="img/vr/v/${r[0]}.mp4" aria-label="VOX RUSH gameplay in ${r[1]}"></video></div><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join("")}</div>
+  <div class="vr-car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Gameplay clips">
+   <div class="vr-car-stage">${VR_RUN.map((r,k)=>`<figure data-k="${k}"><div class="vr-ph"><video muted loop playsinline preload="none" poster="img/vr/s/${r[0]}.webp" src="img/vr/v/${r[0]}.mp4" aria-label="VOX RUSH gameplay in ${r[1]}"></video></div></figure>`).join("")}</div>
+   <div class="vr-car-bar"><button type="button" data-d="-1" aria-label="Previous city">←</button><div class="vr-car-cap" aria-live="polite"><b></b><span></span></div><button type="button" data-d="1" aria-label="Next city">→</button></div>
+   <div class="vr-car-dots">${VR_RUN.map((r,k)=>`<button type="button" data-k="${k}" aria-label="${r[1]}"></button>`).join("")}</div>
+  </div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap">
   <span class="vr-k">Rides</span><h3 class="vr-h">Pick your <em>ride.</em></h3>
-  <div class="vr-rides">${[["jet","Jet ski","Splash through Monaco harbour","Monaco","#16c6ff","#5b2bd9"],["skate","Roller skates","Neon wheels on the 80s bonus road","Retro","#ff3fae","#43107a"],["board","Hover board","Glide along the Dubai marina","Dubai","#ffb02e","#e0247f"]].map(r=>`<figure class="vr-ride rv2" style="--a:${r[4]};--z:${r[5]}"><div class="bg"><span aria-hidden="true">${r[3]}</span></div><img src="${X}${r[0]}.webp" alt="Alina Vox on the ${r[1].toLowerCase()}" loading="lazy"><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join("")}</div>
+  <div class="vr-rides">${[["jet","Jet ski","Splash through Monaco harbour"],["skate","Roller skates","Neon wheels on the 80s bonus road"],["board","Hover board","Glide along the Dubai marina"]].map(r=>`<figure class="vr-ride rv2"><img src="img/vr/r/${r[0]}.webp" width="640" height="960" alt="Alina Vox on the ${r[1].toLowerCase()}" loading="lazy"><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join("")}</div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap"><span class="vr-k">04 · Beyond the run</span><h3 class="vr-h">Reasons <em>to come back.</em></h3>
   <div class="vr-feat">${VR_FEAT.map((f,k)=>`<div class="vr-2${k%2?" flip":""}"><div class="rv2"><span class="vr-k">${f.k}</span><h3 class="vr-h" style="font-size:clamp(28px,3.4vw,48px)">${f.h}</h3><p class="vr-p">${f.p}</p><ul class="vr-list">${f.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-   <div class="vr-stage rv2${f.img.length>1?" vr-duo":""}">${f.img.map(m=>`<div class="vr-ph"><img src="img/vr/s/${m[0]}.webp" alt="${m[1]}" loading="lazy"></div>`).join("")}${FL[k]}</div></div>`).join("")}</div>
+   <div class="vr-stage rv2${f.img.length>1?" vr-duo":""}">${f.img.map(m=>`<div class="vr-ph"><img src="img/vr/s/${m[0]}.webp" alt="${m[1]}" loading="lazy"></div>`).join("")}${shelf(SH[k])}</div></div>`).join("")}</div>
  </div></section>
 
  <section class="vr-sec"><div class="wrap">
   <span class="vr-k">05 · Splash screens</span><h3 class="vr-h">One heroine, <em>ten postcards.</em></h3>
   <p class="vr-p">Every city opens with its own splash screen, painted in one style: the same Alina, a local ride and the city's landmark at golden hour.</p></div>
-  <div class="vr-rows">${[VR_SPL.slice(0,5),VR_SPL.slice(5)].map((row,k)=>`<div class="vr-row${k?" r":""}"><div>${row.concat(row,row,row).map((s,n)=>`<figure${n>=5?' aria-hidden="true"':""}><img src="img/vr/sp/${s[0]}.webp" alt="${n<5?"VOX RUSH splash screen: "+s[1]:""}"><figcaption>${s[1]}</figcaption></figure>`).join("")}</div></div>`).join("")}</div>
+  <div class="wrap"><div class="vr-gal">${VR_SPL.map(s=>`<figure class="rv2"><div class="im" style="--bg:url(img/vr/sp/${s[0]}.webp)"><img src="img/vr/sp/${s[0]}.webp" alt="VOX RUSH splash screen: ${s[1]}" loading="lazy"></div><figcaption>${s[1]}</figcaption></figure>`).join("")}</div></div>
  </section>
 
  <section class="vr-sec"><div class="wrap vr-2">
-  <div class="rv2"><span class="vr-k">06 · App icon</span><h3 class="vr-h">Recognisable <em>at 48 pixels.</em></h3>
+  <div class="rv2"><span class="vr-k">06 · App icon</span><h3 class="vr-h">One face, <em>easy to spot.</em></h3>
    <p class="vr-p">The icon keeps the one thing players remember: Alina herself, waist up, in her pink jacket and glasses, on the game's sunset pink. It stays clear at every size, from the store page down to the home screen.</p></div>
-  <div class="vr-icon rv2"><figure><img src="img/vr/icon.webp" width="200" height="200" alt="VOX RUSH app icon"><figcaption>Store · 512 px</figcaption></figure><figure><img src="img/vr/icon.webp" width="96" height="96" alt="" aria-hidden="true"><figcaption>Home screen</figcaption></figure><figure><img src="img/vr/icon.webp" width="48" height="48" alt="" aria-hidden="true"><figcaption>48 px</figcaption></figure></div>
+  <div class="vr-icon rv2"><figure><img src="img/vr/icon.webp" width="512" height="512" alt="VOX RUSH app icon"><figcaption>App icon · 512 px</figcaption></figure></div>
  </div></section>
 
- <section class="vr-end"><img class="go" src="${X}go.webp" alt="Go!" loading="lazy"><img src="${X}logo.webp" alt="VOX RUSH logo" loading="lazy"><span>Coming soon to Google Play</span></section>
+ <section class="vr-end"><img src="${X}logo.webp" alt="VOX RUSH logo" loading="lazy"><span>Coming soon to Google Play</span></section>
  </div>`},
  init:root=>{
-  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,el=root.querySelector(".vrx"),back=el.querySelector(".vrx-back"),front=el.querySelector(".vrx-front"),run=el.querySelector(".vrx-runner"),cnt=el.querySelector("[data-coins]");
-  const coin=new Image();coin.src="img/vr/x/coin.webp";
-  let W=0,H=0,D=1,raf=0,seen=true,mx=0,my=0,sx=0,sy=0,t0=performance.now(),done=false;
-  const size=()=>{const r=el.getBoundingClientRect();W=el.clientWidth;H=el.clientHeight;D=Math.min(1.5,devicePixelRatio||1);for(const c of [back,front]){c.width=W*D;c.height=H*D;c.getContext("2d").setTransform(D,0,0,D,0,0)}};
-  const draw=t=>{const narrow=W<760,vx=W*(narrow?.5:.66)+sx*W*.03,hy=H*(narrow?.4:.56);vrScene(back,front,coin,{W,H,hy,vx,t})};
-  const tick=now=>{raf=0;if(done)return;const t=(now-t0)/1000;if(el.clientWidth!==W||el.clientHeight!==H)size();
-   sx+=(mx-sx)*.06;sy+=(my-sy)*.06;el.style.setProperty("--mx",sx.toFixed(3));el.style.setProperty("--my",sy.toFixed(3));
-   run.style.transform=`translate(${(sx*22).toFixed(1)}px,${(-Math.abs(Math.sin(t*7))*11).toFixed(1)}px) rotate(${(Math.sin(t*7)*.7+sx*1.6).toFixed(2)}deg)`;
-   cnt.textContent=(4850+Math.floor(t*9)*10).toLocaleString("en-US");draw(t);if(seen)raf=requestAnimationFrame(tick)};
-  const go=()=>{if(!raf&&!done&&!calm)raf=requestAnimationFrame(tick)};
-  size();if(calm){coin.onload=()=>draw(2);draw(2)}else go();
-  const move=e=>{const r=el.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5};el.addEventListener("pointermove",move);
-  const ro=new ResizeObserver(()=>{size();if(calm)draw(2)});ro.observe(el);
-  const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)go()});io.observe(el);
-  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!calm){const q=v.play();q&&q.catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25});root.querySelectorAll("video").forEach(v=>{v.muted=true;vio.observe(v)});
-  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);if(calm)return;const b=e.target,n=+b.dataset.n,s=performance.now();const up=now=>{const k=Math.min(1,(now-s)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1&&!done)requestAnimationFrame(up)};requestAnimationFrame(up)}),{threshold:.6});root.querySelectorAll("[data-n]").forEach(b=>nio.observe(b));
-  return()=>{done=true;cancelAnimationFrame(raf);el.removeEventListener("pointermove",move);ro.disconnect();io.disconnect();vio.disconnect();nio.disconnect();root.querySelectorAll("video").forEach(v=>v.pause())}}};
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,off=[];let done=false;
+  const reel=root.querySelector(".vrx-reel"),tall=matchMedia("(max-aspect-ratio: 1/1)");
+  const setReel=()=>{const k=tall.matches?"p":"l";reel.muted=true;reel.poster=`img/vr/v/reel-${k}.jpg`;reel.src=`img/vr/v/reel-${k}.mp4`;if(calm){reel.autoplay=false;reel.controls=true}else{const q=reel.play();q&&q.catch(()=>{})}};
+  setReel();tall.addEventListener("change",setReel);off.push(()=>tall.removeEventListener("change",setReel));
+  const hio=new IntersectionObserver(es=>{if(calm)return;if(es[0].isIntersecting){const q=reel.play();q&&q.catch(()=>{})}else reel.pause()});hio.observe(reel);off.push(()=>hio.disconnect(),()=>reel.pause());
+  const car=root.querySelector(".vr-car"),figs=[...car.querySelectorAll("figure")],dots=[...car.querySelectorAll(".vr-car-dots button")],cap=car.querySelector(".vr-car-cap"),n=figs.length;
+  let at=0,seen=false,timer=0,hold=false;
+  const show=k=>{at=(k+n)%n;figs.forEach((f,j)=>{let d=(j-at+n)%n;if(d>n/2)d-=n;f.dataset.pos=Math.abs(d)>1?"x":d;f.setAttribute("aria-hidden",d?"true":"false");const v=f.querySelector("video");if(!d&&seen&&!calm){v.muted=true;const q=v.play();q&&q.catch(()=>{v.controls=true})}else v.pause()});
+   dots.forEach((b,j)=>b.setAttribute("aria-current",j===at));cap.firstChild.textContent=VR_RUN[at][1];cap.lastChild.textContent=VR_RUN[at][2]};
+  const auto=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(seen&&!hold)show(at+1)},5500)};
+  car.addEventListener("click",e=>{const b=e.target.closest("button"),f=e.target.closest("figure");if(b)show(b.dataset.d?at+ +b.dataset.d:+b.dataset.k);else if(f)show(+f.dataset.k);else return;auto()});
+  car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();show(at+(e.key==="ArrowRight"?1:-1));auto()}});
+  let x0=null;car.addEventListener("pointerdown",e=>x0=e.clientX);car.addEventListener("pointerup",e=>{if(x0!==null&&Math.abs(e.clientX-x0)>45){show(at+(e.clientX<x0?1:-1));auto()}x0=null});
+  car.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hold=true});car.addEventListener("pointerleave",()=>hold=false);
+  const cio=new IntersectionObserver(es=>{seen=es[0].isIntersecting;show(at)},{threshold:.25});cio.observe(car);show(0);auto();off.push(()=>clearInterval(timer),()=>cio.disconnect(),()=>figs.forEach(f=>f.querySelector("video").pause()));
+  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);if(calm)return;const b=e.target,m=+b.dataset.n,s=performance.now();const up=now=>{const k=Math.min(1,(now-s)/1100);b.textContent=Math.round(m*(1-Math.pow(1-k,3)));if(k<1&&!done)requestAnimationFrame(up)};requestAnimationFrame(up)}),{threshold:.6});root.querySelectorAll("[data-n]").forEach(b=>nio.observe(b));off.push(()=>nio.disconnect());
+  return()=>{done=true;off.forEach(f=>f())}}};
 
 function openP(i,fromHash){mi=i;const p=P[i],pg=PAGES[p.id]||{o:"",s:[]};if($("#modal").hidden)lastFocus=document.activeElement;
  const o=vis(),k=o.indexOf(i),nx=P[o[((k<0?0:k)+1)%o.length]];
